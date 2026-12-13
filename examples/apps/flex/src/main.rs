@@ -1,34 +1,34 @@
-/// A Ratatui example that demonstrates different types of flex layouts.
+/// A Teli example that demonstrates different types of flex layouts.
 ///
 /// You can also change the spacing between the constraints, and toggle between different types
 /// of flex layouts.
 ///
-/// This example runs with the Ratatui library code in the branch that you are currently
-/// reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+/// This example runs with the Teli library code in the branch that you are currently
+/// reading. See the [`latest`] branch for the code which works with the most recent Teli
 /// release.
 ///
-/// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+/// [`latest`]: https://github.com/teli/teli/tree/latest
 use std::num::NonZeroUsize;
 use std::sync::LazyLock;
 
 use color_eyre::Result;
 use crossterm::event::{self, KeyCode};
-use ratatui::DefaultTerminal;
-use ratatui::buffer::Buffer;
-use ratatui::layout::Constraint::{self, Fill, Length, Max, Min, Percentage, Ratio};
-use ratatui::layout::{Alignment, Flex, Layout, Rect};
-use ratatui::style::palette::tailwind;
-use ratatui::style::{Color, Modifier, Style, Stylize};
-use ratatui::symbols::{self, line};
-use ratatui::text::{Line, Text};
-use ratatui::widgets::{
+use teli::DefaultTerminal;
+use teli::buffer::Buffer;
+use teli::layout::Constraint::{self, Fill, Length, Max, Min, Percentage, Ratio};
+use teli::layout::{Alignment, Flex, Layout, Rect};
+use teli::style::palette::tailwind;
+use teli::style::{Color, Modifier, Style, Stylize};
+use teli::symbols::{self, line};
+use teli::text::{Line, Text};
+use teli::widgets::{
     Block, Paragraph, Scrollbar, ScrollbarOrientation, ScrollbarState, StatefulWidget, Tabs, Widget,
 };
 use strum::{Display, EnumIter, FromRepr, IntoEnumIterator};
 
 fn main() -> Result<()> {
     color_eyre::install()?;
-    ratatui::run(|terminal| App::new().run(terminal))
+    teli::run(|terminal| App::new().run(terminal))
 }
 
 static THEME: LazyLock<Theme> = LazyLock::new(Theme::new);

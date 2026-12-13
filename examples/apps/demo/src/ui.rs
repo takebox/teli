@@ -1,12 +1,12 @@
-use ratatui::layout::{Constraint, Layout, Rect};
-use ratatui::style::{Color, Modifier, Style};
-use ratatui::text::{self, Span};
-use ratatui::widgets::canvas::{self, Canvas, Circle, Map, MapResolution, Rectangle};
-use ratatui::widgets::{
+use teli::layout::{Constraint, Layout, Rect};
+use teli::style::{Color, Modifier, Style};
+use teli::text::{self, Span};
+use teli::widgets::canvas::{self, Canvas, Circle, Map, MapResolution, Rectangle};
+use teli::widgets::{
     Axis, BarChart, Block, Cell, Chart, Dataset, Gauge, LineGauge, List, ListItem, Paragraph, Row,
     Sparkline, Table, Tabs, Wrap,
 };
-use ratatui::{Frame, symbols};
+use teli::{Frame, symbols};
 
 use crate::app::App;
 

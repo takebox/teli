@@ -4,11 +4,11 @@
 //! state. This pattern keeps state management completely separate from widget rendering logic,
 //! making it easy to test and reason about.
 //!
-//! This example runs with the Ratatui library code in the branch that you are currently
-//! reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+//! This example runs with the Teli library code in the branch that you are currently
+//! reading. See the [`latest`] branch for the code which works with the most recent Teli
 //! release.
 //!
-//! [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+//! [`latest`]: https://github.com/teli/teli/tree/latest
 //!
 //! ## When to Use This Pattern
 //!
@@ -26,18 +26,18 @@
 //! - Clear separation - state management is completely separate from rendering
 //!
 //! **Cons:**
-//! - Limited - doesn't integrate with Ratatui's widget ecosystem
+//! - Limited - doesn't integrate with Teli's widget ecosystem
 //! - Verbose - requires passing state explicitly to every function
-//! - No reuse - can't be used with existing Ratatui widget infrastructure
+//! - No reuse - can't be used with existing Teli widget infrastructure
 //!
 //! ## Example Usage
 //!
 //! The function takes immutable references to both the frame and state, ensuring that
 //! rendering is a pure operation that doesn't modify state.
 
-use ratatui::Frame;
-use ratatui::layout::Rect;
-use ratatui_state_examples::is_exit_key_pressed;
+use teli::Frame;
+use teli::layout::Rect;
+use teli_state_examples::is_exit_key_pressed;
 
 /// Demonstrates the function-based pattern for immutable state rendering.
 ///
@@ -45,7 +45,7 @@ use ratatui_state_examples::is_exit_key_pressed;
 /// in the application loop rather than during rendering.
 fn main() -> color_eyre::Result<()> {
     color_eyre::install()?;
-    ratatui::run(|terminal| {
+    teli::run(|terminal| {
         let mut counter_state = Counter::default();
         loop {
             terminal.draw(|frame| render_counter(frame, frame.area(), &counter_state))?;

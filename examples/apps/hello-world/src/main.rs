@@ -1,17 +1,17 @@
-/// A Ratatui example that demonstrates a basic hello world application.
+/// A Teli example that demonstrates a basic hello world application.
 ///
-/// This example runs with the Ratatui library code in the branch that you are currently
-/// reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+/// This example runs with the Teli library code in the branch that you are currently
+/// reading. See the [`latest`] branch for the code which works with the most recent Teli
 /// release.
 ///
-/// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+/// [`latest`]: https://github.com/teli/teli/tree/latest
 use std::time::Duration;
 
 use color_eyre::Result;
 use color_eyre::eyre::Context;
 use crossterm::event::{self, KeyCode};
-use ratatui::widgets::Paragraph;
-use ratatui::{DefaultTerminal, Frame};
+use teli::widgets::Paragraph;
+use teli::{DefaultTerminal, Frame};
 
 /// This is a bare minimum example. There are many approaches to running an application loop, so
 /// this is not meant to be prescriptive. It is only meant to demonstrate the basic setup and
@@ -21,7 +21,7 @@ use ratatui::{DefaultTerminal, Frame};
 /// and exits when the user presses 'q'.
 fn main() -> Result<()> {
     color_eyre::install()?; // augment errors / panics with easy to read messages
-    ratatui::run(run).context("failed to run app")
+    teli::run(run).context("failed to run app")
 }
 
 /// Run the application loop. This is where you would handle events and update the application

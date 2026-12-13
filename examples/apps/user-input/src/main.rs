@@ -15,22 +15,22 @@
 ///
 /// See also <https://github.com/rhysd/tui-textarea> and <https://github.com/sayanarijit/tui-input>/
 ///
-/// This example runs with the Ratatui library code in the branch that you are currently
-/// reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+/// This example runs with the Teli library code in the branch that you are currently
+/// reading. See the [`latest`] branch for the code which works with the most recent Teli
 /// release.
 ///
-/// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+/// [`latest`]: https://github.com/teli/teli/tree/latest
 use color_eyre::Result;
 use crossterm::event::{self, KeyCode, KeyEventKind};
-use ratatui::layout::{Constraint, Layout, Position};
-use ratatui::style::{Color, Modifier, Style, Stylize};
-use ratatui::text::{Line, Span, Text};
-use ratatui::widgets::{Block, List, ListItem, Paragraph};
-use ratatui::{DefaultTerminal, Frame};
+use teli::layout::{Constraint, Layout, Position};
+use teli::style::{Color, Modifier, Style, Stylize};
+use teli::text::{Line, Span, Text};
+use teli::widgets::{Block, List, ListItem, Paragraph};
+use teli::{DefaultTerminal, Frame};
 
 fn main() -> Result<()> {
     color_eyre::install()?;
-    ratatui::run(|terminal| App::new().run(terminal))
+    teli::run(|terminal| App::new().run(terminal))
 }
 
 /// App holds the state of the application
@@ -199,7 +199,7 @@ impl App {
             // Hide the cursor. `Frame` does this by default, so we don't need to do anything here
             InputMode::Normal => {}
 
-            // Make the cursor visible and ask ratatui to put it at the specified coordinates after
+            // Make the cursor visible and ask teli to put it at the specified coordinates after
             // rendering
             #[expect(clippy::cast_possible_truncation)]
             InputMode::Editing => frame.set_cursor_position(Position::new(

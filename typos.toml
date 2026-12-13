@@ -1,12 +1,12 @@
 # configuration for https://github.com/crate-ci/typos
 
 [default.extend-words]
-ratatui = "ratatui"
+teli = "teli"
 sectore = "sectore"  # https://github.com/sectore
 licker = "licker"  # https://github.com/floor-licker
 consts = "consts"  # consts module
 
 [type.md]
 extend-ignore-re = [
-  "\\[[[:xdigit:]]{7}\\]\\(https://github.com/ratatui/ratatui/commit/[[:xdigit:]]{40}\\)",
+  "\\[[[:xdigit:]]{7}\\]\\(https://github.com/teli/teli/commit/[[:xdigit:]]{40}\\)",
 ]

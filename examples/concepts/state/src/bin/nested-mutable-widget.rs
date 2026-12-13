@@ -4,11 +4,11 @@
 //! This pattern is useful when you have a parent-child widget relationship where both widgets
 //! need to maintain and mutate their own state during rendering.
 //!
-//! This example runs with the Ratatui library code in the branch that you are currently
-//! reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+//! This example runs with the Teli library code in the branch that you are currently
+//! reading. See the [`latest`] branch for the code which works with the most recent Teli
 //! release.
 //!
-//! [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+//! [`latest`]: https://github.com/teli/teli/tree/latest
 //!
 //! ## When to Use This Pattern
 //!
@@ -37,11 +37,11 @@
 //! `&mut Self`, allowing them to mutate their respective states during rendering. The parent
 //! delegates rendering to the child while maintaining its own state structure.
 
-use ratatui::DefaultTerminal;
-use ratatui::buffer::Buffer;
-use ratatui::layout::Rect;
-use ratatui::widgets::Widget;
-use ratatui_state_examples::is_exit_key_pressed;
+use teli::DefaultTerminal;
+use teli::buffer::Buffer;
+use teli::layout::Rect;
+use teli::widgets::Widget;
+use teli_state_examples::is_exit_key_pressed;
 
 /// Demonstrates the nested mutable widget pattern for mutable state management.
 ///
@@ -50,7 +50,7 @@ use ratatui_state_examples::is_exit_key_pressed;
 fn main() -> color_eyre::Result<()> {
     color_eyre::install()?;
     let app = App::default();
-    ratatui::run(|terminal| app.run(terminal))
+    teli::run(|terminal| app.run(terminal))
 }
 
 /// The main application widget that contains and manages child widgets.

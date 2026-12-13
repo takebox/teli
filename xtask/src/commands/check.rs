@@ -15,14 +15,14 @@ impl Run for Check {
         if self.all_features {
             let common_features = CROSSTERM_COMMON_FEATURES.join(",");
 
-            // Run `cargo check` on `ratatui-crossterm` with specific crossterm versions
+            // Run `cargo check` on `teli-crossterm` with specific crossterm versions
             for crossterm_feature in CROSSTERM_VERSION_FEATURES {
                 let features = format!("{common_features},{crossterm_feature}");
                 let command = vec![
                     "check",
                     "--all-targets",
                     "--package",
-                    "ratatui-crossterm",
+                    "teli-crossterm",
                     "--no-default-features",
                     "--features",
                     features.as_str(),
@@ -33,11 +33,11 @@ impl Run for Check {
             run_cargo(vec![
                 "hack",
                 "--exclude",
-                "ratatui-crossterm",
+                "teli-crossterm",
                 #[cfg(windows)]
                 "--exclude",
                 #[cfg(windows)]
-                "ratatui-termion",
+                "teli-termion",
                 "check",
                 "--all-targets",
                 "--all-features",

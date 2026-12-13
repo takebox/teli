@@ -7,16 +7,16 @@ rust-version.workspace = true
 
 [features]
 default = ["crossterm"]
-crossterm = ["dep:crossterm", "ratatui/crossterm"]
-termina = ["ratatui/termina"]
-termion = ["dep:termion", "ratatui/termion"]
-termwiz = ["dep:termwiz", "ratatui/termwiz"]
+crossterm = ["dep:crossterm", "teli/crossterm"]
+termina = ["teli/termina"]
+termion = ["dep:termion", "teli/termion"]
+termwiz = ["dep:termwiz", "teli/termwiz"]
 
 [dependencies]
 clap.workspace = true
 crossterm = { workspace = true, optional = true }
 rand.workspace = true
-ratatui.workspace = true
+teli.workspace = true
 termwiz = { workspace = true, optional = true }
 
 [target.'cfg(not(windows))'.dependencies]

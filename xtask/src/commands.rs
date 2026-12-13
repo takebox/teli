@@ -185,7 +185,7 @@ fn test_libs() -> Result<()> {
         "hack",
         "--ignore-private", // exclude packages that are libraries
         "--exclude",
-        "ratatui-crossterm",
+        "teli-crossterm",
         "test",
         "--lib",
         "--all-targets",
@@ -197,7 +197,7 @@ fn test_libs() -> Result<()> {
         run_cargo(vec![
             "test",
             "--package",
-            "ratatui-crossterm",
+            "teli-crossterm",
             "--lib",
             "--no-default-features",
             "--features",

@@ -13,7 +13,7 @@ itertools.workspace = true
 palette.workspace = true
 rand.workspace = true
 rand_chacha.workspace = true
-ratatui = { workspace = true, features = ["all-widgets"] }
+teli = { workspace = true, features = ["all-widgets"] }
 strum.workspace = true
 time.workspace = true
 unicode-width.workspace = true

@@ -1,23 +1,23 @@
-/// A Ratatui example that demonstrates how to handle scrollbars.
+/// A Teli example that demonstrates how to handle scrollbars.
 ///
 /// This example demonstrates how to draw various types of vertical and horizontal scrollbars
 /// with different styles.
 ///
-/// This example runs with the Ratatui library code in the branch that you are currently
-/// reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+/// This example runs with the Teli library code in the branch that you are currently
+/// reading. See the [`latest`] branch for the code which works with the most recent Teli
 /// release.
 ///
-/// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+/// [`latest`]: https://github.com/teli/teli/tree/latest
 use std::rc::Rc;
 
 use color_eyre::Result;
 use crossterm::event::{self, KeyCode};
-use ratatui::layout::{Alignment, Constraint, Layout, Margin, Rect};
-use ratatui::style::{Color, Style, Stylize};
-use ratatui::symbols::scrollbar;
-use ratatui::text::{Line, Masked, Span};
-use ratatui::widgets::{Block, Paragraph, Scrollbar, ScrollbarOrientation, ScrollbarState};
-use ratatui::{DefaultTerminal, Frame};
+use teli::layout::{Alignment, Constraint, Layout, Margin, Rect};
+use teli::style::{Color, Style, Stylize};
+use teli::symbols::scrollbar;
+use teli::text::{Line, Masked, Span};
+use teli::widgets::{Block, Paragraph, Scrollbar, ScrollbarOrientation, ScrollbarState};
+use teli::{DefaultTerminal, Frame};
 
 #[derive(Default)]
 struct App {
@@ -29,7 +29,7 @@ struct App {
 
 fn main() -> Result<()> {
     color_eyre::install()?;
-    ratatui::run(|terminal| App::default().run(terminal))
+    teli::run(|terminal| App::default().run(terminal))
 }
 
 impl App {

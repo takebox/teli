@@ -7,7 +7,7 @@ pub fn test_docs() -> Result<()> {
         "--workspace",
         "--ignore-private", // exclude packages that are libraries
         "--exclude",
-        "ratatui-crossterm",
+        "teli-crossterm",
         "test",
         "--doc",
         "--all-features",
@@ -18,7 +18,7 @@ pub fn test_docs() -> Result<()> {
         run_cargo(vec![
             "test",
             "--package",
-            "ratatui-crossterm",
+            "teli-crossterm",
             "--doc",
             "--no-default-features",
             "--features",

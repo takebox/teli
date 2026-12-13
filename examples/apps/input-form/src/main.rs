@@ -1,4 +1,4 @@
-//! A Ratatui example that demonstrates how to handle input form focus
+//! A Teli example that demonstrates how to handle input form focus
 //!
 //! This example demonstrates how to handle cursor and input focus between multiple fields in a
 //! form. You can navigate between fields using the Tab key.
@@ -6,28 +6,28 @@
 //! This does not handle cursor movement etc. This is just a simple example. In a real application,
 //! consider using [`tui-input`], or [`tui-prompts`], or [`tui-textarea`].
 //!
-//! This example runs with the Ratatui library code in the branch that you are currently reading.
-//! See the [`latest`] branch for the code which works with the most recent Ratatui release.
+//! This example runs with the Teli library code in the branch that you are currently reading.
+//! See the [`latest`] branch for the code which works with the most recent Teli release.
 //!
-//! [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+//! [`latest`]: https://github.com/teli/teli/tree/latest
 //! [`tui-input`]: https://crates.io/crates/tui-input
 //! [`tui-prompts`]: https://crates.io/crates/tui-prompts
 //! [`tui-textarea`]: https://crates.io/crates/tui-textarea
 
 use color_eyre::Result;
 use crossterm::event::{self, KeyCode, KeyEvent};
-use ratatui::buffer::Buffer;
-use ratatui::layout::{Constraint, Layout, Offset, Rect};
-use ratatui::style::Stylize;
-use ratatui::text::Line;
-use ratatui::widgets::Widget;
-use ratatui::{DefaultTerminal, Frame};
+use teli::buffer::Buffer;
+use teli::layout::{Constraint, Layout, Offset, Rect};
+use teli::style::Stylize;
+use teli::text::Line;
+use teli::widgets::Widget;
+use teli::{DefaultTerminal, Frame};
 use serde::Serialize;
 
 fn main() -> Result<()> {
     color_eyre::install()?;
     // serialize the form to JSON if the user submitted it, otherwise print "Canceled"
-    match ratatui::run(|terminal| App::default().run(terminal)) {
+    match teli::run(|terminal| App::default().run(terminal)) {
         Ok(Some(form)) => println!("{}", serde_json::to_string_pretty(&form)?),
         Ok(None) => println!("Canceled"),
         Err(err) => eprintln!("{err}"),

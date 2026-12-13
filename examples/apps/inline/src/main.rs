@@ -1,12 +1,12 @@
-/// A Ratatui example that demonstrates how to use the inlined viewport.
+/// A Teli example that demonstrates how to use the inlined viewport.
 ///
 /// It shows a list of downloads in progress, with a progress bar for each download.
 ///
-/// This example runs with the Ratatui library code in the branch that you are currently
-/// reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+/// This example runs with the Teli library code in the branch that you are currently
+/// reading. See the [`latest`] branch for the code which works with the most recent Teli
 /// release.
 ///
-/// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+/// [`latest`]: https://github.com/teli/teli/tree/latest
 use std::{
     collections::{BTreeMap, VecDeque},
     sync::mpsc,
@@ -17,16 +17,16 @@ use std::{
 use color_eyre::Result;
 use crossterm::event;
 use rand::distr::{Distribution, Uniform};
-use ratatui::backend::Backend;
-use ratatui::layout::{Constraint, Layout, Rect};
-use ratatui::style::{Color, Modifier, Style};
-use ratatui::text::{Line, Span};
-use ratatui::widgets::{Block, Gauge, LineGauge, List, ListItem, Paragraph, Widget};
-use ratatui::{Frame, Terminal, TerminalOptions, Viewport, symbols};
+use teli::backend::Backend;
+use teli::layout::{Constraint, Layout, Rect};
+use teli::style::{Color, Modifier, Style};
+use teli::text::{Line, Span};
+use teli::widgets::{Block, Gauge, LineGauge, List, ListItem, Paragraph, Widget};
+use teli::{Frame, Terminal, TerminalOptions, Viewport, symbols};
 
 fn main() -> Result<()> {
     color_eyre::install()?;
-    let mut terminal = ratatui::init_with_options(TerminalOptions {
+    let mut terminal = teli::init_with_options(TerminalOptions {
         viewport: Viewport::Inline(8),
     });
 
@@ -42,7 +42,7 @@ fn main() -> Result<()> {
 
     let app_result = run(&mut terminal, workers, downloads, rx);
 
-    ratatui::restore();
+    teli::restore();
 
     app_result
 }

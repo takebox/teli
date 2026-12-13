@@ -4,7 +4,7 @@
 //! including perceptually uniform colormaps and custom gradients.
 
 use colorgrad::{Color as GradColor, Gradient, LinearGradient};
-use ratatui::style::Color;
+use teli::style::Color;
 
 #[derive(Debug, Clone, Copy)]
 pub enum Palette {

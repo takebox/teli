@@ -9,12 +9,12 @@
 - **Question scope creep**: Ask about unrelated changes that seem outside the PR's stated purpose
 
 ### Code Quality and Style
-- **Check adherence to style guidelines**: Verify changes follow the project's Rust conventions in [CONTRIBUTING.md](https://github.com/ratatui/ratatui/blob/main/CONTRIBUTING.md#code-formatting)
+- **Check adherence to style guidelines**: Verify changes follow the project's Rust conventions in [CONTRIBUTING.md](https://github.com/teli/teli/blob/main/CONTRIBUTING.md#code-formatting)
 - **Verify xtask compliance**: Ensure `cargo xtask format` and `cargo xtask lint` would pass
 - **Look for AI-generated patterns**: Be suspicious of verbose, overly-commented, or non-idiomatic code
 
 ### Architectural Considerations
-- **Reference ARCHITECTURE.md**: Point to [ARCHITECTURE.md](https://github.com/ratatui/ratatui/blob/main/ARCHITECTURE.md) for changes affecting crate boundaries
+- **Reference ARCHITECTURE.md**: Point to [ARCHITECTURE.md](https://github.com/teli/teli/blob/main/ARCHITECTURE.md) for changes affecting crate boundaries
 - **Question fundamental changes**: Flag modifications to core configuration, linting rules, or build setup without clear justification
 - **Verify appropriate crate placement**: Ensure changes are in the correct crate per the modular structure
 
@@ -57,7 +57,7 @@ This PR seems quite large with changes across multiple areas. Consider splitting
 - Test additions
 - Configuration changes
 
-See our [contribution guidelines](https://github.com/ratatui/ratatui/blob/main/CONTRIBUTING.md#keep-prs-small-intentional-and-focused) for more details.
+See our [contribution guidelines](https://github.com/teli/teli/blob/main/CONTRIBUTING.md#keep-prs-small-intentional-and-focused) for more details.
 ```
 
 ### For Breaking Changes
@@ -65,7 +65,7 @@ See our [contribution guidelines](https://github.com/ratatui/ratatui/blob/main/C
 This appears to introduce breaking changes. Please consider:
 - Adding deprecation warnings instead of immediate removal
 - Providing a clear migration path in the PR description
-- Following our [deprecation policy](https://github.com/ratatui/ratatui/blob/main/CONTRIBUTING.md#deprecation-notice)
+- Following our [deprecation policy](https://github.com/teli/teli/blob/main/CONTRIBUTING.md#deprecation-notice)
 ```
 
 ### For Configuration Changes
@@ -78,5 +78,5 @@ Changes to project configuration (linting, formatting, build) should be discusse
 
 ### For Style Issues
 ```
-Please run `cargo xtask format` and `cargo xtask lint` to ensure code follows our style guidelines. See [CONTRIBUTING.md](https://github.com/ratatui/ratatui/blob/main/CONTRIBUTING.md#code-formatting) for details.
+Please run `cargo xtask format` and `cargo xtask lint` to ensure code follows our style guidelines. See [CONTRIBUTING.md](https://github.com/teli/teli/blob/main/CONTRIBUTING.md#code-formatting) for details.
 ```

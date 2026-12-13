@@ -4,8 +4,8 @@ use std::sync::mpsc;
 use std::time::Duration;
 use std::{io, thread};
 
-use ratatui::Terminal;
-use ratatui::backend::{Backend, TermionBackend};
+use teli::Terminal;
+use teli::backend::{Backend, TermionBackend};
 use termion::event::Key;
 use termion::input::{MouseTerminal, TermRead};
 use termion::raw::IntoRawMode;

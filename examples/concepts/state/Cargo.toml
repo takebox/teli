@@ -1,5 +1,5 @@
 [package]
-name = "ratatui-state-examples"
+name = "teli-state-examples"
 publish = false
 license.workspace = true
 edition.workspace = true
@@ -8,4 +8,4 @@ rust-version.workspace = true
 [dependencies]
 color-eyre.workspace = true
 crossterm.workspace = true
-ratatui = { workspace = true, features = ["unstable-widget-ref"] }
+teli = { workspace = true, features = ["unstable-widget-ref"] }

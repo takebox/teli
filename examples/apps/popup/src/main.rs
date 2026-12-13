@@ -1,20 +1,20 @@
-//! A Ratatui example that demonstrates how to handle popups.
+//! A Teli example that demonstrates how to handle popups.
 //! See also:
 //! - <https://github.com/joshka/tui-popup> and
 //! - <https://github.com/sephiroth74/tui-confirm-dialog>
 //!
-//! This example runs with the Ratatui library code in the branch that you are currently
-//! reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+//! This example runs with the Teli library code in the branch that you are currently
+//! reading. See the [`latest`] branch for the code which works with the most recent Teli
 //! release.
 //!
-//! [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+//! [`latest`]: https://github.com/teli/teli/tree/latest
 use color_eyre::Result;
 use crossterm::event::{self, KeyCode};
-use ratatui::Frame;
-use ratatui::layout::{Constraint, Layout};
-use ratatui::style::Stylize;
-use ratatui::text::Line;
-use ratatui::widgets::{Block, Clear, Paragraph};
+use teli::Frame;
+use teli::layout::{Constraint, Layout};
+use teli::style::Stylize;
+use teli::text::Line;
+use teli::widgets::{Block, Clear, Paragraph};
 
 fn main() -> Result<()> {
     color_eyre::install()?;
@@ -23,7 +23,7 @@ fn main() -> Result<()> {
     // if you have more state to manage than just this flag.
     let mut show_popup = false;
 
-    ratatui::run(|terminal| {
+    teli::run(|terminal| {
         loop {
             terminal.draw(|frame| render(frame, show_popup))?;
 

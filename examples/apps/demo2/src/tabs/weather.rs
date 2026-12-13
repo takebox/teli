@@ -1,11 +1,11 @@
 use itertools::Itertools;
 use palette::Okhsv;
-use ratatui::buffer::Buffer;
-use ratatui::layout::{Constraint, Direction, Layout, Margin, Rect};
-use ratatui::style::{Color, Style};
-use ratatui::symbols;
-use ratatui::widgets::calendar::{CalendarEventStore, Monthly};
-use ratatui::widgets::{Bar, BarChart, BarGroup, Block, Clear, LineGauge, Padding, Widget};
+use teli::buffer::Buffer;
+use teli::layout::{Constraint, Direction, Layout, Margin, Rect};
+use teli::style::{Color, Style};
+use teli::symbols;
+use teli::widgets::calendar::{CalendarEventStore, Monthly};
+use teli::widgets::{Bar, BarChart, BarGroup, Block, Clear, LineGauge, Padding, Widget};
 use time::OffsetDateTime;
 
 use crate::{RgbSwatch, THEME, color_from_oklab};
@@ -84,7 +84,7 @@ fn render_simple_barchart(area: Rect, buf: &mut Buffer) {
             Bar::default()
                 .value(value)
                 // This doesn't actually render correctly as the text is too wide for the bar
-                // See https://github.com/ratatui/ratatui/issues/513 for more info
+                // See https://github.com/teli/teli/issues/513 for more info
                 // (the demo GIFs hack around this by hacking the calculation in bars.rs)
                 .text_value(format!("{value}°"))
                 .style(if value > 70 {

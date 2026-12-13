@@ -1,11 +1,11 @@
-/// A Ratatui example that demonstrates how to handle panics in your application.
+/// A Teli example that demonstrates how to handle panics in your application.
 ///
-/// Prior to Ratatui 0.28.1, a panic hook had to be manually set up to ensure that the terminal
+/// Prior to Teli 0.28.1, a panic hook had to be manually set up to ensure that the terminal
 /// was reset when a panic occurred. This was necessary because a panic would interrupt the
 /// normal control flow and leave the terminal in a distorted state.
 ///
-/// Starting with Ratatui 0.28.1, the panic hook is automatically set up by the new
-/// `ratatui::init` function, so you no longer need to manually set up the panic hook. This
+/// Starting with Teli 0.28.1, the panic hook is automatically set up by the new
+/// `teli::init` function, so you no longer need to manually set up the panic hook. This
 /// example now demonstrates how the panic hook acts when it is enabled by default.
 ///
 /// When exiting normally or when handling `Result::Err`, we can reset the terminal manually at
@@ -21,19 +21,19 @@
 /// to see the difference.
 ///
 /// For more information on how to set this up manually, see the [Color Eyre recipe] in the
-/// Ratatui website.
+/// Teli website.
 ///
-/// This example runs with the Ratatui library code in the branch that you are currently
-/// reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+/// This example runs with the Teli library code in the branch that you are currently
+/// reading. See the [`latest`] branch for the code which works with the most recent Teli
 /// release.
 ///
-/// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
-/// [Color Eyre recipe]: https://ratatui.rs/recipes/apps/color-eyre
+/// [`latest`]: https://github.com/teli/teli/tree/latest
+/// [Color Eyre recipe]: https://teli.rs/recipes/apps/color-eyre
 use color_eyre::{Result, eyre::bail};
 use crossterm::event::{self, KeyCode};
-use ratatui::Frame;
-use ratatui::text::Line;
-use ratatui::widgets::{Block, Paragraph};
+use teli::Frame;
+use teli::text::Line;
+use teli::widgets::{Block, Paragraph};
 
 #[derive(Debug)]
 enum PanicHandlerState {
@@ -45,7 +45,7 @@ fn main() -> Result<()> {
     color_eyre::install()?;
 
     let mut panic_hook_state = PanicHandlerState::Enabled;
-    ratatui::run(|terminal| {
+    teli::run(|terminal| {
         loop {
             terminal.draw(|frame| render(frame, &panic_hook_state))?;
             if let Some(key) = event::read()?.as_key_press_event() {

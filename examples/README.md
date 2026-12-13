@@ -3,9 +3,9 @@
 This folder contains examples that are more application focused.
 
 > [!TIP]
-> There are also [widget examples] in `ratatui-widgets`.
+> There are also [widget examples] in `teli-widgets`.
 
-[widget examples]: ../ratatui-widgets/examples
+[widget examples]: ../teli-widgets/examples
 
 You can run these examples using:
 
@@ -15,7 +15,7 @@ cargo run -p example-name
 
 > [!NOTE]
 > This folder might use unreleased code. Consider viewing the examples in the `latest` branch instead
-> of the `main` branch for code which is guaranteed to work with the released Ratatui version.
+> of the `main` branch for code which is guaranteed to work with the released Teli version.
 <!-- markdownlint-disable-next-line no-blanks-blockquote -->
 > [!WARNING]
 >
@@ -25,13 +25,13 @@ cargo run -p example-name
 > There are a few workaround for this problem:
 >
 > - View the examples as they were when the latest version was release by selecting the tag that
->   matches that version. E.g. <https://github.com/ratatui/ratatui/tree/v0.26.1/examples>.
+>   matches that version. E.g. <https://github.com/teli/teli/tree/v0.26.1/examples>.
 > - If you're viewing this file on GitHub, there is a combo box at the top of this page which
 >   allows you to select any previous tagged version.
 > - To view the code locally, checkout the tag. E.g. `git switch --detach v0.26.1`.
-> - Use the latest [alpha version of Ratatui] in your app. These are released weekly on Saturdays.
-> - Compile your code against the main branch either locally by adding e.g. `path = "../ratatui"` to
->   the dependency, or remotely by adding `git = "https://github.com/ratatui/ratatui"`
+> - Use the latest [alpha version of Teli] in your app. These are released weekly on Saturdays.
+> - Compile your code against the main branch either locally by adding e.g. `path = "../teli"` to
+>   the dependency, or remotely by adding `git = "https://github.com/teli/teli"`
 >
 > For a list of unreleased breaking changes, see [BREAKING-CHANGES.md].
 >
@@ -45,12 +45,12 @@ easily be productive in creating applications:
 
 - Each example has an `App` struct, with methods that implement a main loop, handle events and drawing
   the UI.
-- We use `color_eyre` for handling errors and panics. See [How to use color-eyre with Ratatui] on the
+- We use `color_eyre` for handling errors and panics. See [How to use color-eyre with Teli] on the
   website for more information about this.
 - Common code is not extracted into a separate file. This makes each example self-contained and easy
   to read as a whole.
 
-[How to use color-eyre with Ratatui]: https://ratatui.rs/recipes/apps/color-eyre/
+[How to use color-eyre with Teli]: https://teli.rs/recipes/apps/color-eyre/
 
 ## Demo
 
@@ -217,7 +217,7 @@ Shows how to render weather data using barchart widget. [Source](./apps/weather/
 
 ## WidgetRef Container
 
-Shows how to use [`WidgetRef`](https://docs.rs/ratatui/latest/ratatui/widgets/trait.WidgetRef.html)
+Shows how to use [`WidgetRef`](https://docs.rs/teli/latest/teli/widgets/trait.WidgetRef.html)
 to store widgets in a container. [Source](./apps/widget-ref-container/).
 
 ## Advanced Widget Implementation
@@ -248,28 +248,28 @@ vhs/generate.bash
 
 </details>
 
-[advanced-widget-impl.gif]: https://github.com/ratatui/ratatui/blob/images/examples/advanced-widget-impl.gif?raw=true
-[async-github.gif]: https://github.com/ratatui/ratatui/blob/images/examples/async-github.gif?raw=true
-[calendar-explorer.gif]: https://github.com/ratatui/ratatui/blob/images/examples/calendar-explorer.gif?raw=true
-[canvas.gif]: https://github.com/ratatui/ratatui/blob/images/examples/canvas.gif?raw=true
-[chart.gif]: https://github.com/ratatui/ratatui/blob/images/examples/chart.gif?raw=true
-[color-explorer.gif]: https://github.com/ratatui/ratatui/blob/images/examples/color-explorer.gif?raw=true
-[colors-rgb.gif]: https://github.com/ratatui/ratatui/blob/images/examples/colors-rgb.gif?raw=true
-[constraint-explorer.gif]: https://github.com/ratatui/ratatui/blob/images/examples/constraint-explorer.gif?raw=true
-[constraints.gif]: https://github.com/ratatui/ratatui/blob/images/examples/constraints.gif?raw=true
-[custom-widget.gif]: https://github.com/ratatui/ratatui/blob/images/examples/custom-widget.gif?raw=true
-[demo.gif]: https://github.com/ratatui/ratatui/blob/images/examples/demo.gif?raw=true
-[demo2.gif]: https://github.com/ratatui/ratatui/blob/images/examples/demo2.gif?raw=true
-[flex.gif]: https://github.com/ratatui/ratatui/blob/images/examples/flex.gif?raw=true
-[hello-world.gif]: https://github.com/ratatui/ratatui/blob/images/examples/hello-world.gif?raw=true
-[hyperlink.gif]: https://github.com/ratatui/ratatui/blob/images/examples/hyperlink.gif?raw=true
-[inline.gif]: https://github.com/ratatui/ratatui/blob/images/examples/inline.gif?raw=true
-[minimal.gif]: https://github.com/ratatui/ratatui/blob/images/examples/minimal.gif?raw=true
-[modifiers.gif]: https://github.com/ratatui/ratatui/blob/images/examples/modifiers.gif?raw=true
-[panic.gif]: https://github.com/ratatui/ratatui/blob/images/examples/panic.gif?raw=true
-[popup.gif]: https://github.com/ratatui/ratatui/blob/images/examples/popup.gif?raw=true
-[scrollbar.gif]: https://github.com/ratatui/ratatui/blob/images/examples/scrollbar.gif?raw=true
-[table.gif]: https://github.com/ratatui/ratatui/blob/images/examples/table.gif?raw=true
-[todo-list.gif]: https://github.com/ratatui/ratatui/blob/images/examples/todo-list.gif?raw=true
-[tracing.gif]: https://github.com/ratatui/ratatui/blob/images/examples/tracing.gif?raw=true
-[user-input.gif]: https://github.com/ratatui/ratatui/blob/images/examples/user-input.gif?raw=true
+[advanced-widget-impl.gif]: https://github.com/teli/teli/blob/images/examples/advanced-widget-impl.gif?raw=true
+[async-github.gif]: https://github.com/teli/teli/blob/images/examples/async-github.gif?raw=true
+[calendar-explorer.gif]: https://github.com/teli/teli/blob/images/examples/calendar-explorer.gif?raw=true
+[canvas.gif]: https://github.com/teli/teli/blob/images/examples/canvas.gif?raw=true
+[chart.gif]: https://github.com/teli/teli/blob/images/examples/chart.gif?raw=true
+[color-explorer.gif]: https://github.com/teli/teli/blob/images/examples/color-explorer.gif?raw=true
+[colors-rgb.gif]: https://github.com/teli/teli/blob/images/examples/colors-rgb.gif?raw=true
+[constraint-explorer.gif]: https://github.com/teli/teli/blob/images/examples/constraint-explorer.gif?raw=true
+[constraints.gif]: https://github.com/teli/teli/blob/images/examples/constraints.gif?raw=true
+[custom-widget.gif]: https://github.com/teli/teli/blob/images/examples/custom-widget.gif?raw=true
+[demo.gif]: https://github.com/teli/teli/blob/images/examples/demo.gif?raw=true
+[demo2.gif]: https://github.com/teli/teli/blob/images/examples/demo2.gif?raw=true
+[flex.gif]: https://github.com/teli/teli/blob/images/examples/flex.gif?raw=true
+[hello-world.gif]: https://github.com/teli/teli/blob/images/examples/hello-world.gif?raw=true
+[hyperlink.gif]: https://github.com/teli/teli/blob/images/examples/hyperlink.gif?raw=true
+[inline.gif]: https://github.com/teli/teli/blob/images/examples/inline.gif?raw=true
+[minimal.gif]: https://github.com/teli/teli/blob/images/examples/minimal.gif?raw=true
+[modifiers.gif]: https://github.com/teli/teli/blob/images/examples/modifiers.gif?raw=true
+[panic.gif]: https://github.com/teli/teli/blob/images/examples/panic.gif?raw=true
+[popup.gif]: https://github.com/teli/teli/blob/images/examples/popup.gif?raw=true
+[scrollbar.gif]: https://github.com/teli/teli/blob/images/examples/scrollbar.gif?raw=true
+[table.gif]: https://github.com/teli/teli/blob/images/examples/table.gif?raw=true
+[todo-list.gif]: https://github.com/teli/teli/blob/images/examples/todo-list.gif?raw=true
+[tracing.gif]: https://github.com/teli/teli/blob/images/examples/tracing.gif?raw=true
+[user-input.gif]: https://github.com/teli/teli/blob/images/examples/user-input.gif?raw=true

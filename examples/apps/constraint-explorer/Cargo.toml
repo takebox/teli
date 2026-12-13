@@ -9,7 +9,7 @@ rust-version.workspace = true
 color-eyre.workspace = true
 crossterm.workspace = true
 itertools.workspace = true
-ratatui.workspace = true
+teli.workspace = true
 strum.workspace = true
 
 [lints]

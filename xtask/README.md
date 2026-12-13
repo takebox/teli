@@ -1,4 +1,4 @@
-# xtask for ratatui
+# xtask for teli
 
 <!-- cargo-rdme start -->
 

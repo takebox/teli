@@ -1,6 +1,6 @@
 # WidgetRef Container demo
 
-This example shows how to use [`WidgetRef`](https://docs.rs/ratatui/latest/ratatui/widgets/trait.WidgetRef.html)
+This example shows how to use [`WidgetRef`](https://docs.rs/teli/latest/teli/widgets/trait.WidgetRef.html)
 to store widgets in a container.
 
 To run this demo:

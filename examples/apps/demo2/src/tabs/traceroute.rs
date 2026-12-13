@@ -1,10 +1,10 @@
 use itertools::Itertools;
-use ratatui::buffer::Buffer;
-use ratatui::layout::{Alignment, Constraint, Layout, Margin, Rect};
-use ratatui::style::{Styled, Stylize};
-use ratatui::symbols::Marker;
-use ratatui::widgets::canvas::{self, Canvas, Map, MapResolution, Points};
-use ratatui::widgets::{
+use teli::buffer::Buffer;
+use teli::layout::{Alignment, Constraint, Layout, Margin, Rect};
+use teli::style::{Styled, Stylize};
+use teli::symbols::Marker;
+use teli::widgets::canvas::{self, Canvas, Map, MapResolution, Points};
+use teli::widgets::{
     Block, BorderType, Clear, Padding, Row, Scrollbar, ScrollbarOrientation, ScrollbarState,
     Sparkline, StatefulWidget, Table, TableState, Widget,
 };

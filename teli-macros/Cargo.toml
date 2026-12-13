@@ -1,0 +1,17 @@
+[package]
+name = "teli-macros"
+version = "0.7.2"
+description = "Macros for Teli"
+edition.workspace = true
+license = "MIT"
+repository = "https://github.com/teli/teli"
+documentation = "https://docs.rs/teli-macros"
+keywords = ["macros", "teli", "tui", "ui"]
+categories = ["command-line-interface"]
+
+[dependencies]
+teli-core.workspace = true
+teli-widgets.workspace = true
+
+[dev-dependencies]
+trybuild = { workspace = true, features = ["diff"] }

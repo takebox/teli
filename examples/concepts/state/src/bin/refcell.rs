@@ -4,11 +4,11 @@
 //! widgets to share and mutate the same state. This pattern is useful when you need shared
 //! mutable state but can't use mutable references due to borrowing constraints.
 //!
-//! This example runs with the Ratatui library code in the branch that you are currently
-//! reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+//! This example runs with the Teli library code in the branch that you are currently
+//! reading. See the [`latest`] branch for the code which works with the most recent Teli
 //! release.
 //!
-//! [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+//! [`latest`]: https://github.com/teli/teli/tree/latest
 //!
 //! ## When to Use This Pattern
 //!
@@ -47,10 +47,10 @@ use std::cell::RefCell;
 use std::ops::AddAssign;
 use std::rc::Rc;
 
-use ratatui::buffer::Buffer;
-use ratatui::layout::Rect;
-use ratatui::widgets::Widget;
-use ratatui_state_examples::is_exit_key_pressed;
+use teli::buffer::Buffer;
+use teli::layout::Rect;
+use teli::widgets::Widget;
+use teli_state_examples::is_exit_key_pressed;
 
 /// Demonstrates the interior mutability pattern for mutable state management.
 ///
@@ -58,7 +58,7 @@ use ratatui_state_examples::is_exit_key_pressed;
 /// updating the counter on each render cycle until the user exits.
 fn main() -> color_eyre::Result<()> {
     color_eyre::install()?;
-    ratatui::run(|terminal| {
+    teli::run(|terminal| {
         let counter = Counter::default();
         loop {
             terminal.draw(|frame| frame.render_widget(counter.clone(), frame.area()))?;

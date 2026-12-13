@@ -18,7 +18,7 @@ impl Run for Clippy {
             clippy_command.push("--fix");
         }
 
-        // Define common non-version-specific features for ratatui-crossterm. These will be enabled
+        // Define common non-version-specific features for teli-crossterm. These will be enabled
         // for both crossterm 0.28 and 0.29 runs. `underline-color`` is part of default, but with
         // `--no-default-features``, we must add it.
         let common_features = [
@@ -32,7 +32,7 @@ impl Run for Clippy {
 
         let clippy_options = ["--", "-D", "warnings"];
 
-        // Run Clippy on `ratatui-crossterm` with `crossterm_0_28` and `crossterm_0_29`
+        // Run Clippy on `teli-crossterm` with `crossterm_0_28` and `crossterm_0_29`
         for crossterm_feature in CROSSTERM_VERSION_FEATURES {
             let mut command = clippy_command.clone();
             let features = format!("{common_features},{crossterm_feature}");
@@ -40,7 +40,7 @@ impl Run for Clippy {
             // I'm not sure why this is the case (JM 2025-05-10).
             command.extend(vec![
                 "--package",
-                "ratatui-crossterm",
+                "teli-crossterm",
                 "--no-default-features",
                 "--features",
                 features.as_str(),
@@ -58,7 +58,7 @@ impl Run for Clippy {
             "--benches",
             "--workspace",
             "--exclude",
-            "ratatui-crossterm",
+            "teli-crossterm",
         ]);
         command.extend(clippy_options);
         run_cargo(command)?;

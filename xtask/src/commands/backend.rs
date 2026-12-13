@@ -58,7 +58,7 @@ impl Run for TestBackend {
             Backend::Termwiz => "termwiz",
         };
         // This is a temporary hack to run tests both with and without layout cache.
-        // https://github.com/ratatui/ratatui/issues/1820
+        // https://github.com/teli/teli/issues/1820
         run_cargo(vec![
             "test",
             "--all-targets",

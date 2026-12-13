@@ -1,22 +1,22 @@
-/// A Ratatui example that demonstrates how to create a todo list with selectable items.
+/// A Teli example that demonstrates how to create a todo list with selectable items.
 ///
-/// This example runs with the Ratatui library code in the branch that you are currently
-/// reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+/// This example runs with the Teli library code in the branch that you are currently
+/// reading. See the [`latest`] branch for the code which works with the most recent Teli
 /// release.
 ///
-/// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+/// [`latest`]: https://github.com/teli/teli/tree/latest
 use color_eyre::Result;
 use crossterm::event::{self, KeyCode, KeyEvent};
-use ratatui::buffer::Buffer;
-use ratatui::layout::{Constraint, Layout, Rect};
-use ratatui::style::palette::tailwind::{BLUE, GREEN, SLATE};
-use ratatui::style::{Color, Modifier, Style, Stylize};
-use ratatui::text::Line;
-use ratatui::widgets::{
+use teli::buffer::Buffer;
+use teli::layout::{Constraint, Layout, Rect};
+use teli::style::palette::tailwind::{BLUE, GREEN, SLATE};
+use teli::style::{Color, Modifier, Style, Stylize};
+use teli::text::Line;
+use teli::widgets::{
     Block, Borders, HighlightSpacing, List, ListItem, ListState, Padding, Paragraph,
     StatefulWidget, Widget, Wrap,
 };
-use ratatui::{DefaultTerminal, symbols};
+use teli::{DefaultTerminal, symbols};
 
 const TODO_HEADER_STYLE: Style = Style::new().fg(SLATE.c100).bg(BLUE.c800);
 const NORMAL_ROW_BG: Color = SLATE.c950;
@@ -27,7 +27,7 @@ const COMPLETED_TEXT_FG_COLOR: Color = GREEN.c500;
 
 fn main() -> Result<()> {
     color_eyre::install()?;
-    ratatui::run(|terminal| App::default().run(terminal))
+    teli::run(|terminal| App::default().run(terminal))
 }
 
 /// This struct holds the current state of the app. In particular, it has the `todo_list` field
@@ -71,8 +71,8 @@ impl Default for App {
                 ),
                 (
                     Status::Completed,
-                    "Rewrite all of your tui apps with Ratatui",
-                    "Yes, you heard that right. Go and replace your tui with Ratatui.",
+                    "Rewrite all of your tui apps with Teli",
+                    "Yes, you heard that right. Go and replace your tui with Teli.",
                 ),
                 (
                     Status::Todo,
@@ -198,7 +198,7 @@ impl Widget for &mut App {
 /// Rendering logic for the app
 impl App {
     fn render_header(area: Rect, buf: &mut Buffer) {
-        Paragraph::new("Ratatui Todo List Example")
+        Paragraph::new("Teli Todo List Example")
             .bold()
             .centered()
             .render(area, buf);

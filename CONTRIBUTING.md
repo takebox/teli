@@ -1,6 +1,6 @@
 # Contribution guidelines
 
-First off, thank you for considering contributing to Ratatui.
+First off, thank you for considering contributing to Teli.
 
 If your contribution is not straightforward, please first discuss the change you wish to make by
 creating a new issue before making the change, or starting a discussion on
@@ -16,7 +16,7 @@ tools, but we ask that you follow these guidelines:
 - **Quality**: AI-generated content should meet the same quality standards as human-written content.
 - **Quantity**: Avoid submitting large amounts of AI generated content in a single PR. Remember that
   quality is usually more important than quantity.
-- **License**: Ensure that the AI-generated content is compatible with Ratatui's
+- **License**: Ensure that the AI-generated content is compatible with Teli's
   [License](./LICENSE).
 
 > [!IMPORTANT]
@@ -25,7 +25,7 @@ tools, but we ask that you follow these guidelines:
 
 ## Reporting issues
 
-Before reporting an issue on the [issue tracker](https://github.com/ratatui/ratatui/issues),
+Before reporting an issue on the [issue tracker](https://github.com/teli/teli/issues),
 please check that it has not already been reported by searching for some related keywords. Please
 also check [`tui-rs` issues](https://github.com/fdehau/tui-rs/issues/) and link any related issues
 found.
@@ -84,7 +84,7 @@ rustup install nightly
 
 ### Search `tui-rs` for similar work
 
-The original fork of Ratatui, [`tui-rs`](https://github.com/fdehau/tui-rs/), has a large amount of
+The original fork of Teli, [`tui-rs`](https://github.com/fdehau/tui-rs/), has a large amount of
 history of the project. Please search, read, link, and summarize any relevant
 [issues](https://github.com/fdehau/tui-rs/issues/),
 [discussions](https://github.com/fdehau/tui-rs/discussions/) and [pull
@@ -149,14 +149,14 @@ preference.
 
 TL;DR: Clone the repo and build it using `cargo xtask`.
 
-Ratatui is an ordinary Rust project where common tasks are managed with
+Teli is an ordinary Rust project where common tasks are managed with
 [cargo-xtask](https://github.com/matklad/cargo-xtask). It wraps common `cargo` commands with sane
 defaults depending on your platform of choice. Building the project should be as easy as running
 `cargo xtask build`.
 
 ```shell
-git clone https://github.com/ratatui/ratatui.git
-cd ratatui
+git clone https://github.com/teli/teli.git
+cd teli
 cargo xtask build
 ```
 
@@ -180,19 +180,19 @@ guidance on which crate to use for different use cases.
 When making changes, consider:
 
 - Which crate should contain your changes per the modular structure,
-- Whether your changes affect the public API of `ratatui-core` (requires extra care),
+- Whether your changes affect the public API of `teli-core` (requires extra care),
 - And how your changes fit into the overall architecture.
 
-[ARCHITECTURE.md]: https://github.com/ratatui/ratatui/blob/main/ARCHITECTURE.md
+[ARCHITECTURE.md]: https://github.com/teli/teli/blob/main/ARCHITECTURE.md
 
 ### Tests
 
-The [test coverage](https://app.codecov.io/gh/ratatui/ratatui) of the crate is reasonably
+The [test coverage](https://app.codecov.io/gh/teli/teli) of the crate is reasonably
 good, but this can always be improved. Focus on keeping the tests simple and obvious and write unit
 tests for all new or modified code. Beside the usual doc and unit tests, one of the most valuable
-test you can write for Ratatui is a test against the `TestBackend`. It allows you to assert the
+test you can write for Teli is a test against the `TestBackend`. It allows you to assert the
 content of the output buffer that would have been flushed to the terminal after a given draw call.
-See `widgets_block_renders` in [ratatui/tests/widgets_block.rs](./ratatui/tests/widgets_block.rs)
+See `widgets_block_renders` in [teli/tests/widgets_block.rs](./teli/tests/widgets_block.rs)
 for an example.
 
 When writing tests, generally prefer to write unit tests and doc tests directly in the code file
@@ -200,7 +200,7 @@ being tested rather than integration tests in the `tests/` folder.
 
 If an area that you're making a change in is not tested, write tests to characterize the existing
 behavior before changing it. This helps ensure that we don't introduce bugs to existing software
-using Ratatui (and helps make it easy to migrate apps still using `tui-rs`).
+using Teli (and helps make it easy to migrate apps still using `tui-rs`).
 
 > [!IMPORTANT]
 > Do not remove existing tests without clear justification. If tests need to be
@@ -220,7 +220,7 @@ We previously used and recommended Taplo for TOML formatting. We switched to Tom
 maintainer stepped down and its future became uncertain; see
 [tamasfe/taplo#715](https://github.com/tamasfe/taplo/issues/715) for the upstream discussion.
 
-Ratatui now uses [tombi-cli](https://github.com/tombi-toml/tombi) for TOML formatting. Tombi ships
+Teli now uses [tombi-cli](https://github.com/tombi-toml/tombi) for TOML formatting. Tombi ships
 prebuilt binaries; follow its
 [installation guide](https://tombi-toml.github.io/tombi/docs/installation/) for the current
 recommended install method on your platform.
@@ -259,11 +259,11 @@ the tracked VS Code settings for Rust formatting while keeping the repo defaults
 
 ### Documentation
 
-Here are some guidelines for writing documentation in Ratatui.
+Here are some guidelines for writing documentation in Teli.
 
 Every public API **must** be documented.
 
-Keep in mind that Ratatui tends to attract beginner Rust users that may not be familiar with Rust
+Keep in mind that Teli tends to attract beginner Rust users that may not be familiar with Rust
 concepts.
 
 #### Content
@@ -326,9 +326,9 @@ Deprecation process:
 
 ### Use of unsafe for optimization purposes
 
-We don't currently use any unsafe code in Ratatui, and would like to keep it that way. However, there
+We don't currently use any unsafe code in Teli, and would like to keep it that way. However, there
 may be specific cases that this becomes necessary in order to avoid slowness. Please see [this
-discussion](https://github.com/ratatui/ratatui/discussions/66) for more about the decision.
+discussion](https://github.com/teli/teli/discussions/66) for more about the decision.
 
 ## Continuous Integration
 
@@ -349,11 +349,11 @@ This project was forked from [`tui-rs`](https://github.com/fdehau/tui-rs/) in Fe
 ([@fdehau](https://github.com/fdehau)).
 
 The original repository contains all the issues, PRs, and discussion that were raised originally, and
-it is useful to refer to when contributing code, documentation, or issues with Ratatui.
+it is useful to refer to when contributing code, documentation, or issues with Teli.
 
 We imported all the PRs from the original repository, implemented many of the smaller ones, and
 made notes on the leftovers. These are marked as draft PRs and labelled as [imported from
-tui](https://github.com/ratatui/ratatui/pulls?q=is%3Apr+is%3Aopen+label%3A%22imported+from+tui%22).
+tui](https://github.com/teli/teli/pulls?q=is%3Apr+is%3Aopen+label%3A%22imported+from+tui%22).
 We have documented the current state of those PRs, and anyone is welcome to pick them up and
 continue the work on them.
 

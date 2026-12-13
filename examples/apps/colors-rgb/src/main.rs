@@ -1,4 +1,4 @@
-//! A Ratatui example that shows the full range of RGB colors that can be displayed in the terminal.
+//! A Teli example that shows the full range of RGB colors that can be displayed in the terminal.
 //!
 //! Requires a terminal that supports 24-bit color (true color) and unicode.
 //!
@@ -11,10 +11,10 @@
 //! is useful when the state is only used by the widget and doesn't need to be shared with
 //! other widgets.
 //!
-//! This example runs with the Ratatui library code in the branch that you are currently reading.
-//! See the [`latest`] branch for the code which works with the most recent Ratatui release.
+//! This example runs with the Teli library code in the branch that you are currently reading.
+//! See the [`latest`] branch for the code which works with the most recent Teli release.
 //!
-//! [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+//! [`latest`]: https://github.com/teli/teli/tree/latest
 
 use std::time::{Duration, Instant};
 
@@ -22,16 +22,16 @@ use color_eyre::Result;
 use crossterm::event;
 use palette::convert::FromColorUnclamped;
 use palette::{Okhsv, Srgb};
-use ratatui::DefaultTerminal;
-use ratatui::buffer::Buffer;
-use ratatui::layout::{Constraint, Layout, Position, Rect};
-use ratatui::style::Color;
-use ratatui::text::Text;
-use ratatui::widgets::Widget;
+use teli::DefaultTerminal;
+use teli::buffer::Buffer;
+use teli::layout::{Constraint, Layout, Position, Rect};
+use teli::style::Color;
+use teli::text::Text;
+use teli::widgets::Widget;
 
 fn main() -> Result<()> {
     color_eyre::install()?;
-    ratatui::run(|terminal| App::default().run(terminal))
+    teli::run(|terminal| App::default().run(terminal))
 }
 
 #[derive(Debug, Default)]

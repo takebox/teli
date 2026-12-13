@@ -1,27 +1,27 @@
-/// A Ratatui example that demonstrates how to implement the `Widget` trait.
+/// A Teli example that demonstrates how to implement the `Widget` trait.
 ///
-/// This example demonstrates various ways to implement `Widget` traits in Ratatui on a type, a
+/// This example demonstrates various ways to implement `Widget` traits in Teli on a type, a
 /// reference, and a mutable reference. It also shows how to use the `WidgetRef` trait to
 /// render boxed widgets.
 ///
-/// This example runs with the Ratatui library code in the branch that you are currently
-/// reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+/// This example runs with the Teli library code in the branch that you are currently
+/// reading. See the [`latest`] branch for the code which works with the most recent Teli
 /// release.
 ///
-/// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+/// [`latest`]: https://github.com/teli/teli/tree/latest
 use std::time::{Duration, Instant};
 
 use color_eyre::Result;
 use crossterm::event;
-use ratatui::DefaultTerminal;
-use ratatui::buffer::Buffer;
-use ratatui::layout::{Constraint, Layout, Position, Rect, Size};
-use ratatui::style::{Color, Style};
-use ratatui::widgets::{Widget, WidgetRef};
+use teli::DefaultTerminal;
+use teli::buffer::Buffer;
+use teli::layout::{Constraint, Layout, Position, Rect, Size};
+use teli::style::{Color, Style};
+use teli::widgets::{Widget, WidgetRef};
 
 fn main() -> Result<()> {
     color_eyre::install()?;
-    ratatui::run(|terminal| App::default().run(terminal))
+    teli::run(|terminal| App::default().run(terminal))
 }
 
 #[derive(Default)]
@@ -71,7 +71,7 @@ impl Widget for &mut App {
         let [greeting, timer, squares, position] = area.layout(&Layout::vertical(constraints));
 
         // render an ephemeral greeting widget
-        Greeting::new("Ratatui!").render(greeting, buf);
+        Greeting::new("Teli!").render(greeting, buf);
 
         // render a reference to the timer widget
         self.timer.render(timer, buf);
@@ -92,13 +92,13 @@ impl Widget for &mut App {
 /// This widget is implemented on the type itself, which means that it is consumed when it is
 /// rendered. This is useful for widgets that are cheap to create, don't need to be reused, and
 /// don't need to store any state between renders. This is the simplest way to implement a widget in
-/// Ratatui, but in most cases, it is better to implement the `Widget` trait on a reference to the
+/// Teli, but in most cases, it is better to implement the `Widget` trait on a reference to the
 /// type, as shown in the other examples below.
 ///
-/// This was the way most widgets were implemented in Ratatui before `Widget` was implemented on
-/// references in [PR #903] (merged in Ratatui 0.26.0).
+/// This was the way most widgets were implemented in Teli before `Widget` was implemented on
+/// references in [PR #903] (merged in Teli 0.26.0).
 ///
-/// [PR #903]: https://github.com/ratatui/ratatui/pull/903
+/// [PR #903]: https://github.com/teli/teli/pull/903
 struct Greeting {
     name: String,
 }
@@ -136,8 +136,8 @@ impl Default for Timer {
 /// doesn't need to be consumed when it is rendered. This is useful for widgets that need to store
 /// state and be updated over time.
 ///
-/// This approach was probably always available in Ratatui, but it wasn't widely used until `Widget`
-/// was implemented on references in [PR #903] (merged in Ratatui 0.26.0). This is because all the
+/// This approach was probably always available in Teli, but it wasn't widely used until `Widget`
+/// was implemented on references in [PR #903] (merged in Teli 0.26.0). This is because all the
 /// built-in widgets previously would consume themselves when rendered.
 impl Widget for &Timer {
     fn render(self, area: Rect, buf: &mut Buffer) {
@@ -212,7 +212,7 @@ struct RightAlignedSquare {
 /// be used to perform hit testing (e.g. checking if a mouse click is inside the square). This app
 /// just displays the coordinates as a string.
 ///
-/// This approach was probably always available in Ratatui, but it wasn't widely used either. This
+/// This approach was probably always available in Teli, but it wasn't widely used either. This
 /// is an alternative to implementing the `StatefulWidget` trait, for situations where you want to
 /// store the state in the widget itself instead of a separate struct.
 impl Widget for &mut RightAlignedSquare {
@@ -230,7 +230,7 @@ impl Widget for &mut RightAlignedSquare {
 /// Fill the area with the specified symbol and style.
 ///
 /// This probably should be a method on the `Buffer` type, but it is defined here for simplicity.
-/// <https://github.com/ratatui/ratatui/issues/1146>
+/// <https://github.com/teli/teli/issues/1146>
 fn fill<S: Into<Style>>(area: Rect, buf: &mut Buffer, symbol: &str, style: S) {
     let style = style.into();
     for y in area.top()..area.bottom() {

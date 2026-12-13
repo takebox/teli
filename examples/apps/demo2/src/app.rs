@@ -4,12 +4,12 @@ use color_eyre::Result;
 use color_eyre::eyre::Context;
 use crossterm::event::{self, KeyCode};
 use itertools::Itertools;
-use ratatui::buffer::Buffer;
-use ratatui::layout::{Constraint, Layout, Rect};
-use ratatui::style::Color;
-use ratatui::text::{Line, Span};
-use ratatui::widgets::{Block, Tabs, Widget};
-use ratatui::{DefaultTerminal, Frame};
+use teli::buffer::Buffer;
+use teli::layout::{Constraint, Layout, Rect};
+use teli::style::Color;
+use teli::text::{Line, Span};
+use teli::widgets::{Block, Tabs, Widget};
+use teli::{DefaultTerminal, Frame};
 use strum::{Display, EnumIter, FromRepr, IntoEnumIterator};
 
 use crate::tabs::{AboutTab, EmailTab, RecipeTab, TracerouteTab, WeatherTab};
@@ -148,7 +148,7 @@ impl App {
         let layout = Layout::horizontal([Constraint::Min(0), Constraint::Length(43)]);
         let [title, tabs] = area.layout(&layout);
 
-        Span::styled("Ratatui", THEME.app_title).render(title, buf);
+        Span::styled("Teli", THEME.app_title).render(title, buf);
         let titles = Tab::iter().map(Tab::title);
         Tabs::new(titles)
             .style(THEME.tabs)

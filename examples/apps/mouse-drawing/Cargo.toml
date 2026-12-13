@@ -11,7 +11,7 @@ crossterm.workspace = true
 ## a collection of line drawing algorithms (e.g. Bresenham's line algorithm)
 line_drawing = "1"
 rand.workspace = true
-ratatui.workspace = true
+teli.workspace = true
 
 [lints]
 workspace = true

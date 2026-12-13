@@ -1,28 +1,28 @@
-/// A Ratatui example that demonstrates how to use modifiers.
+/// A Teli example that demonstrates how to use modifiers.
 ///
 /// It will render a grid of combinations of foreground and background colors with all
 /// modifiers applied to them.
 ///
-/// This example runs with the Ratatui library code in the branch that you are currently
-/// reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+/// This example runs with the Teli library code in the branch that you are currently
+/// reading. See the [`latest`] branch for the code which works with the most recent Teli
 /// release.
 ///
-/// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+/// [`latest`]: https://github.com/teli/teli/tree/latest
 use std::{error::Error, iter::once, result};
 
 use crossterm::event;
 use itertools::Itertools;
-use ratatui::Frame;
-use ratatui::layout::{Constraint, Layout};
-use ratatui::style::{Color, Modifier, Style, Stylize};
-use ratatui::text::Line;
-use ratatui::widgets::Paragraph;
+use teli::Frame;
+use teli::layout::{Constraint, Layout};
+use teli::style::{Color, Modifier, Style, Stylize};
+use teli::text::Line;
+use teli::widgets::Paragraph;
 
 type Result<T> = result::Result<T, Box<dyn Error>>;
 
 fn main() -> Result<()> {
     color_eyre::install()?;
-    ratatui::run(|terminal| {
+    teli::run(|terminal| {
         loop {
             terminal.draw(render)?;
             if event::read()?.is_key_press() {

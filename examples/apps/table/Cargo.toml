@@ -10,7 +10,7 @@ color-eyre.workspace = true
 crossterm.workspace = true
 fakeit.workspace = true
 itertools.workspace = true
-ratatui.workspace = true
+teli.workspace = true
 unicode-width.workspace = true
 
 [lints]

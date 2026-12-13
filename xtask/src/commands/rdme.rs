@@ -12,16 +12,16 @@ pub struct Readme {
 
 /// The projects that should have their README.md generated from the source code.
 ///
-/// Notably, we removed `ratatui` from this list as we have a more specifically crafted README for
+/// Notably, we removed `teli` from this list as we have a more specifically crafted README for
 /// the main crate.
 const PROJECTS: &[&str] = &[
-    "ratatui-core",
-    "ratatui-crossterm",
-    "ratatui-macros",
-    "ratatui-termion",
-    "ratatui-termina",
-    "ratatui-termwiz",
-    "ratatui-widgets",
+    "teli-core",
+    "teli-crossterm",
+    "teli-macros",
+    "teli-termion",
+    "teli-termina",
+    "teli-termwiz",
+    "teli-widgets",
 ];
 
 impl Run for Readme {

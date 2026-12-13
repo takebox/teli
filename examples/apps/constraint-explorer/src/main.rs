@@ -1,32 +1,32 @@
 use std::cmp::Ordering;
 
-/// A Ratatui example that demonstrates how different layout constraints and flex modes work.
+/// A Teli example that demonstrates how different layout constraints and flex modes work.
 ///
 /// It compares how each flex mode distributes space and supports swapping constraints, adding
 /// and removing blocks, and changing the spacing between blocks.
 ///
-/// This example runs with the Ratatui library code in the branch that you are currently
-/// reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+/// This example runs with the Teli library code in the branch that you are currently
+/// reading. See the [`latest`] branch for the code which works with the most recent Teli
 /// release.
 ///
-/// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+/// [`latest`]: https://github.com/teli/teli/tree/latest
 use color_eyre::Result;
 use crossterm::event::{self, KeyCode};
 use itertools::Itertools;
-use ratatui::DefaultTerminal;
-use ratatui::buffer::Buffer;
-use ratatui::layout::Constraint::{self, Fill, Length, Max, Min, Percentage, Ratio};
-use ratatui::layout::{Flex, Layout, Rect};
-use ratatui::style::palette::tailwind::{BLUE, SKY, SLATE, STONE};
-use ratatui::style::{Color, Style, Stylize};
-use ratatui::symbols::{self, line};
-use ratatui::text::{Line, Span, Text};
-use ratatui::widgets::{Block, Paragraph, Widget, Wrap};
+use teli::DefaultTerminal;
+use teli::buffer::Buffer;
+use teli::layout::Constraint::{self, Fill, Length, Max, Min, Percentage, Ratio};
+use teli::layout::{Flex, Layout, Rect};
+use teli::style::palette::tailwind::{BLUE, SKY, SLATE, STONE};
+use teli::style::{Color, Style, Stylize};
+use teli::symbols::{self, line};
+use teli::text::{Line, Span, Text};
+use teli::widgets::{Block, Paragraph, Widget, Wrap};
 use strum::{Display, EnumIter, FromRepr};
 
 fn main() -> Result<()> {
     color_eyre::install()?;
-    ratatui::run(|terminal| App::default().run(terminal))
+    teli::run(|terminal| App::default().run(terminal))
 }
 
 #[derive(Default)]

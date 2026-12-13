@@ -1,27 +1,27 @@
-/// A Ratatui example that demonstrates how to handle mouse events.
+/// A Teli example that demonstrates how to handle mouse events.
 ///
-/// This example demonstrates how to handle mouse events in Ratatui. You can draw lines by
+/// This example demonstrates how to handle mouse events in Teli. You can draw lines by
 /// clicking and dragging the mouse.
 ///
-/// This example runs with the Ratatui library code in the branch that you are currently
-/// reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+/// This example runs with the Teli library code in the branch that you are currently
+/// reading. See the [`latest`] branch for the code which works with the most recent Teli
 /// release.
 ///
-/// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+/// [`latest`]: https://github.com/teli/teli/tree/latest
 use color_eyre::Result;
 use crossterm::event::{
     self, DisableMouseCapture, EnableMouseCapture, Event, KeyCode, KeyEvent, MouseEvent,
     MouseEventKind,
 };
 use crossterm::execute;
-use ratatui::layout::{Position, Rect, Size};
-use ratatui::style::{Color, Stylize};
-use ratatui::text::Line;
-use ratatui::{DefaultTerminal, Frame, symbols};
+use teli::layout::{Position, Rect, Size};
+use teli::style::{Color, Stylize};
+use teli::text::Line;
+use teli::{DefaultTerminal, Frame, symbols};
 
 fn main() -> Result<()> {
     color_eyre::install()?;
-    ratatui::run(|terminal| MouseDrawingApp::default().run(terminal))
+    teli::run(|terminal| MouseDrawingApp::default().run(terminal))
 }
 
 #[derive(Default)]

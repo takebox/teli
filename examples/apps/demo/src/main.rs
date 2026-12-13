@@ -1,4 +1,4 @@
-//! # [Ratatui] Original Demo example
+//! # [Teli] Original Demo example
 //!
 //! The latest version of this example is available in the [examples] folder in the repository.
 //!
@@ -9,9 +9,9 @@
 //! See the [examples readme] for more information on finding examples that match the version of the
 //! library you are using.
 //!
-//! [Ratatui]: https://github.com/ratatui/ratatui
-//! [examples]: https://github.com/ratatui/ratatui/blob/main/examples
-//! [examples readme]: https://github.com/ratatui/ratatui/blob/main/examples/README.md
+//! [Teli]: https://github.com/teli/teli
+//! [examples]: https://github.com/teli/teli/blob/main/examples
+//! [examples readme]: https://github.com/teli/teli/blob/main/examples/README.md
 
 use std::error::Error;
 use std::time::Duration;

@@ -1,27 +1,27 @@
-/// A Ratatui example that demonstrates how to handle charts.
+/// A Teli example that demonstrates how to handle charts.
 ///
 /// This example demonstrates how to draw various types of charts such as line, bar, and
 /// scatter charts.
 ///
-/// This example runs with the Ratatui library code in the branch that you are currently
-/// reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+/// This example runs with the Teli library code in the branch that you are currently
+/// reading. See the [`latest`] branch for the code which works with the most recent Teli
 /// release.
 ///
-/// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+/// [`latest`]: https://github.com/teli/teli/tree/latest
 use std::time::{Duration, Instant};
 
 use color_eyre::Result;
 use crossterm::event::{self, KeyCode};
-use ratatui::layout::{Constraint, Layout, Rect};
-use ratatui::style::{Color, Modifier, Style, Stylize};
-use ratatui::symbols::{self, Marker};
-use ratatui::text::{Line, Span};
-use ratatui::widgets::{Axis, Block, Chart, Dataset, GraphType, LegendPosition};
-use ratatui::{DefaultTerminal, Frame};
+use teli::layout::{Constraint, Layout, Rect};
+use teli::style::{Color, Modifier, Style, Stylize};
+use teli::symbols::{self, Marker};
+use teli::text::{Line, Span};
+use teli::widgets::{Axis, Block, Chart, Dataset, GraphType, LegendPosition};
+use teli::{DefaultTerminal, Frame};
 
 fn main() -> Result<()> {
     color_eyre::install()?;
-    ratatui::run(|terminal| App::new().run(terminal))
+    teli::run(|terminal| App::new().run(terminal))
 }
 
 struct App {

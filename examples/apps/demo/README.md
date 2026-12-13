@@ -1,8 +1,8 @@
 # Demo example
 
-This is the original demo that was developed for Tui-rs (the library that Ratatui was forked from).
+This is the original demo that was developed for Tui-rs (the library that Teli was forked from).
 
-![demo.gif](https://github.com/ratatui/ratatui/blob/images/examples/demo.gif?raw=true)
+![demo.gif](https://github.com/teli/teli/blob/images/examples/demo.gif?raw=true)
 
 This example is available for each backend. To run it:
 

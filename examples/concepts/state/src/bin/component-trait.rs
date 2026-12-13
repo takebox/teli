@@ -5,11 +5,11 @@
 //! consistent behavior across multiple widget types without implementing the `Widget` trait for
 //! each one.
 //!
-//! This example runs with the Ratatui library code in the branch that you are currently
-//! reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+//! This example runs with the Teli library code in the branch that you are currently
+//! reading. See the [`latest`] branch for the code which works with the most recent Teli
 //! release.
 //!
-//! [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+//! [`latest`]: https://github.com/teli/teli/tree/latest
 //!
 //! ## When to Use This Pattern
 //!
@@ -26,9 +26,9 @@
 //! - Simple - no need to understand `StatefulWidget` complexity
 //!
 //! **Cons:**
-//! - Non-standard - users must learn your custom API instead of Ratatui's standard traits
-//! - Less discoverable - doesn't integrate with Ratatui's widget ecosystem
-//! - Limited reuse - can't be used with existing Ratatui functions expecting `Widget`
+//! - Non-standard - users must learn your custom API instead of Teli's standard traits
+//! - Less discoverable - doesn't integrate with Teli's widget ecosystem
+//! - Limited reuse - can't be used with existing Teli functions expecting `Widget`
 //!
 //! ## Example Usage
 //!
@@ -36,9 +36,9 @@
 //! by taking `&mut self` instead of `self`. This is similar to the mutable widget pattern but
 //! with a custom trait interface.
 
-use ratatui::Frame;
-use ratatui::layout::Rect;
-use ratatui_state_examples::is_exit_key_pressed;
+use teli::Frame;
+use teli::layout::Rect;
+use teli_state_examples::is_exit_key_pressed;
 
 /// Demonstrates the custom component trait pattern for mutable state management.
 ///
@@ -46,7 +46,7 @@ use ratatui_state_examples::is_exit_key_pressed;
 /// updating the counter on each render cycle until the user exits.
 fn main() -> color_eyre::Result<()> {
     color_eyre::install()?;
-    ratatui::run(|terminal| {
+    teli::run(|terminal| {
         let mut counter = Counter::default();
         loop {
             terminal.draw(|frame| counter.render(frame, frame.area()))?;

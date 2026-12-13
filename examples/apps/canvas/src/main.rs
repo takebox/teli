@@ -1,13 +1,13 @@
-/// A Ratatui example that demonstrates how to draw on a canvas.
+/// A Teli example that demonstrates how to draw on a canvas.
 ///
 /// This example demonstrates how to draw various shapes such as rectangles, circles, and lines
 /// on a canvas. It also demonstrates how to draw a map.
 ///
-/// This example runs with the Ratatui library code in the branch that you are currently
-/// reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+/// This example runs with the Teli library code in the branch that you are currently
+/// reading. See the [`latest`] branch for the code which works with the most recent Teli
 /// release.
 ///
-/// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+/// [`latest`]: https://github.com/teli/teli/tree/latest
 use std::{
     io::stdout,
     time::{Duration, Instant},
@@ -19,20 +19,20 @@ use crossterm::event::{
     self, DisableMouseCapture, EnableMouseCapture, Event, KeyCode, KeyEvent, MouseEventKind,
 };
 use itertools::Itertools;
-use ratatui::layout::{Constraint, Layout, Position, Rect};
-use ratatui::style::{Color, Stylize};
-use ratatui::symbols::Marker;
-use ratatui::text::Text;
-use ratatui::widgets::canvas::{Canvas, Circle, Map, MapResolution, Points, Rectangle};
-use ratatui::widgets::{Block, Widget};
-use ratatui::{DefaultTerminal, Frame};
+use teli::layout::{Constraint, Layout, Position, Rect};
+use teli::style::{Color, Stylize};
+use teli::symbols::Marker;
+use teli::text::Text;
+use teli::widgets::canvas::{Canvas, Circle, Map, MapResolution, Points, Rectangle};
+use teli::widgets::{Block, Widget};
+use teli::{DefaultTerminal, Frame};
 
 fn main() -> Result<()> {
     color_eyre::install()?;
     stdout().execute(EnableMouseCapture)?;
-    let terminal = ratatui::init();
+    let terminal = teli::init();
     let app_result = App::new().run(terminal);
-    ratatui::restore();
+    teli::restore();
     stdout().execute(DisableMouseCapture)?;
     app_result
 }

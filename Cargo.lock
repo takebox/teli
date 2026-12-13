@@ -23,7 +23,7 @@ version = "0.0.0"
 dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
- "ratatui",
+ "teli",
 ]
 
 [[package]]
@@ -149,7 +149,7 @@ dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
  "octocrab",
- "ratatui",
+ "teli",
  "tokio",
  "tokio-stream",
 ]
@@ -282,7 +282,7 @@ version = "0.0.0"
 dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
- "ratatui",
+ "teli",
  "time",
 ]
 
@@ -302,7 +302,7 @@ dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
  "itertools 0.15.0",
- "ratatui",
+ "teli",
 ]
 
 [[package]]
@@ -381,7 +381,7 @@ version = "0.0.0"
 dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
- "ratatui",
+ "teli",
 ]
 
 [[package]]
@@ -483,7 +483,7 @@ dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
  "itertools 0.15.0",
- "ratatui",
+ "teli",
 ]
 
 [[package]]
@@ -536,7 +536,7 @@ dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
  "palette",
- "ratatui",
+ "teli",
 ]
 
 [[package]]
@@ -566,8 +566,8 @@ dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
  "itertools 0.15.0",
- "ratatui",
  "strum",
+ "teli",
 ]
 
 [[package]]
@@ -576,8 +576,8 @@ version = "0.0.0"
 dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
- "ratatui",
  "strum",
+ "teli",
 ]
 
 [[package]]
@@ -826,7 +826,7 @@ version = "0.0.0"
 dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
- "ratatui",
+ "teli",
 ]
 
 [[package]]
@@ -876,7 +876,7 @@ dependencies = [
  "clap",
  "crossterm 0.29.0",
  "rand 0.10.2",
- "ratatui",
+ "teli",
  "termion",
  "termwiz",
 ]
@@ -892,8 +892,8 @@ dependencies = [
  "palette",
  "rand 0.10.2",
  "rand_chacha 0.10.0",
- "ratatui",
  "strum",
+ "teli",
  "time",
  "unicode-width",
 ]
@@ -1164,8 +1164,8 @@ version = "0.0.0"
 dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
- "ratatui",
  "strum",
+ "teli",
 ]
 
 [[package]]
@@ -1296,7 +1296,7 @@ version = "0.0.0"
 dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
- "ratatui",
+ "teli",
 ]
 
 [[package]]
@@ -1425,7 +1425,7 @@ version = "0.0.0"
 dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
- "ratatui",
+ "teli",
 ]
 
 [[package]]
@@ -1580,7 +1580,7 @@ dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
  "itertools 0.15.0",
- "ratatui",
+ "teli",
 ]
 
 [[package]]
@@ -1759,7 +1759,7 @@ dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
  "rand 0.10.2",
- "ratatui",
+ "teli",
 ]
 
 [[package]]
@@ -1768,9 +1768,9 @@ version = "0.0.0"
 dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
- "ratatui",
  "serde",
  "serde_json",
+ "teli",
 ]
 
 [[package]]
@@ -2025,7 +2025,7 @@ name = "minimal"
 version = "0.0.0"
 dependencies = [
  "crossterm 0.29.0",
- "ratatui",
+ "teli",
 ]
 
 [[package]]
@@ -2062,7 +2062,7 @@ dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
  "itertools 0.15.0",
- "ratatui",
+ "teli",
 ]
 
 [[package]]
@@ -2073,7 +2073,7 @@ dependencies = [
  "crossterm 0.29.0",
  "line_drawing",
  "rand 0.10.2",
- "ratatui",
+ "teli",
 ]
 
 [[package]]
@@ -2369,7 +2369,7 @@ version = "0.0.0"
 dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
- "ratatui",
+ "teli",
 ]
 
 [[package]]
@@ -2648,7 +2648,7 @@ version = "0.0.0"
 dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
- "ratatui",
+ "teli",
 ]
 
 [[package]]
@@ -2839,145 +2839,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0c8d0fd677905edcbeedbf2edb6494d676f0e98d54d5cf9bda0b061cb8fb8aba"
 
 [[package]]
-name = "ratatui"
-version = "0.30.2"
-dependencies = [
- "criterion",
- "crossterm 0.29.0",
- "document-features",
- "fakeit",
- "indoc",
- "instability",
- "palette",
- "pretty_assertions",
- "rand 0.10.2",
- "ratatui-core",
- "ratatui-crossterm",
- "ratatui-macros",
- "ratatui-termina",
- "ratatui-termion",
- "ratatui-termwiz",
- "ratatui-widgets",
- "rstest",
- "serde",
- "serde_json",
- "time",
-]
-
-[[package]]
-name = "ratatui-core"
-version = "0.1.2"
-dependencies = [
- "anstyle",
- "bitflags 2.13.1",
- "compact_str",
- "critical-section",
- "document-features",
- "hashbrown 0.17.1",
- "indoc",
- "itertools 0.15.0",
- "kasuari",
- "lru",
- "palette",
- "pretty_assertions",
- "rstest",
- "serde",
- "serde_json",
- "strum",
- "thiserror 2.0.20",
- "unicode-segmentation",
- "unicode-truncate",
- "unicode-width",
-]
-
-[[package]]
-name = "ratatui-crossterm"
-version = "0.1.2"
-dependencies = [
- "cfg-if",
- "crossterm 0.28.1",
- "crossterm 0.29.0",
- "document-features",
- "instability",
- "ratatui-core",
- "rstest",
-]
-
-[[package]]
-name = "ratatui-macros"
-version = "0.7.2"
-dependencies = [
- "ratatui-core",
- "ratatui-widgets",
- "trybuild",
-]
-
-[[package]]
-name = "ratatui-state-examples"
-version = "0.0.0"
-dependencies = [
- "color-eyre",
- "crossterm 0.29.0",
- "ratatui",
-]
-
-[[package]]
-name = "ratatui-termina"
-version = "0.1.0"
-dependencies = [
- "color-eyre",
- "document-features",
- "instability",
- "ratatui",
- "ratatui-core",
- "termina",
-]
-
-[[package]]
-name = "ratatui-termion"
-version = "0.1.2"
-dependencies = [
- "document-features",
- "instability",
- "ratatui-core",
- "termion",
-]
-
-[[package]]
-name = "ratatui-termwiz"
-version = "0.1.2"
-dependencies = [
- "document-features",
- "ratatui",
- "ratatui-core",
- "termwiz",
-]
-
-[[package]]
-name = "ratatui-widgets"
-version = "0.3.2"
-dependencies = [
- "bitflags 2.13.1",
- "color-eyre",
- "crossterm 0.29.0",
- "document-features",
- "hashbrown 0.17.1",
- "indoc",
- "instability",
- "itertools 0.15.0",
- "line-clipping",
- "pretty_assertions",
- "ratatui",
- "ratatui-core",
- "rstest",
- "serde",
- "strum",
- "time",
- "unicode-segmentation",
- "unicode-width",
-]
-
-[[package]]
 name = "rayon"
 version = "1.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3046,7 +2907,7 @@ name = "release-header"
 version = "0.0.0"
 dependencies = [
  "color-eyre",
- "ratatui",
+ "teli",
 ]
 
 [[package]]
@@ -3252,7 +3113,7 @@ version = "0.0.0"
 dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
- "ratatui",
+ "teli",
 ]
 
 [[package]]
@@ -3673,7 +3534,7 @@ dependencies = [
  "crossterm 0.29.0",
  "fakeit",
  "itertools 0.15.0",
- "ratatui",
+ "teli",
  "unicode-width",
 ]
 
@@ -3682,6 +3543,145 @@ name = "target-triple"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "591ef38edfb78ca4771ee32cf494cb8771944bee237a9b91fc9c1424ac4b777b"
+
+[[package]]
+name = "teli"
+version = "0.30.2"
+dependencies = [
+ "criterion",
+ "crossterm 0.29.0",
+ "document-features",
+ "fakeit",
+ "indoc",
+ "instability",
+ "palette",
+ "pretty_assertions",
+ "rand 0.10.2",
+ "rstest",
+ "serde",
+ "serde_json",
+ "teli-core",
+ "teli-crossterm",
+ "teli-macros",
+ "teli-termina",
+ "teli-termion",
+ "teli-termwiz",
+ "teli-widgets",
+ "time",
+]
+
+[[package]]
+name = "teli-core"
+version = "0.1.2"
+dependencies = [
+ "anstyle",
+ "bitflags 2.13.1",
+ "compact_str",
+ "critical-section",
+ "document-features",
+ "hashbrown 0.17.1",
+ "indoc",
+ "itertools 0.15.0",
+ "kasuari",
+ "lru",
+ "palette",
+ "pretty_assertions",
+ "rstest",
+ "serde",
+ "serde_json",
+ "strum",
+ "thiserror 2.0.20",
+ "unicode-segmentation",
+ "unicode-truncate",
+ "unicode-width",
+]
+
+[[package]]
+name = "teli-crossterm"
+version = "0.1.2"
+dependencies = [
+ "cfg-if",
+ "crossterm 0.28.1",
+ "crossterm 0.29.0",
+ "document-features",
+ "instability",
+ "rstest",
+ "teli-core",
+]
+
+[[package]]
+name = "teli-macros"
+version = "0.7.2"
+dependencies = [
+ "teli-core",
+ "teli-widgets",
+ "trybuild",
+]
+
+[[package]]
+name = "teli-state-examples"
+version = "0.0.0"
+dependencies = [
+ "color-eyre",
+ "crossterm 0.29.0",
+ "teli",
+]
+
+[[package]]
+name = "teli-termina"
+version = "0.1.0"
+dependencies = [
+ "color-eyre",
+ "document-features",
+ "instability",
+ "teli",
+ "teli-core",
+ "termina",
+]
+
+[[package]]
+name = "teli-termion"
+version = "0.1.2"
+dependencies = [
+ "document-features",
+ "instability",
+ "teli-core",
+ "termion",
+]
+
+[[package]]
+name = "teli-termwiz"
+version = "0.1.2"
+dependencies = [
+ "document-features",
+ "teli",
+ "teli-core",
+ "termwiz",
+]
+
+[[package]]
+name = "teli-widgets"
+version = "0.3.2"
+dependencies = [
+ "bitflags 2.13.1",
+ "color-eyre",
+ "crossterm 0.29.0",
+ "document-features",
+ "hashbrown 0.17.1",
+ "indoc",
+ "instability",
+ "itertools 0.15.0",
+ "line-clipping",
+ "pretty_assertions",
+ "rstest",
+ "serde",
+ "strum",
+ "teli",
+ "teli-core",
+ "time",
+ "unicode-segmentation",
+ "unicode-width",
+]
 
 [[package]]
 name = "termcolor"
@@ -3887,7 +3887,7 @@ version = "0.0.0"
 dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
- "ratatui",
+ "teli",
 ]
 
 [[package]]
@@ -4059,7 +4059,7 @@ version = "0.0.0"
 dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
- "ratatui",
+ "teli",
  "tracing 0.1.44",
  "tracing-appender",
  "tracing-subscriber",
@@ -4252,7 +4252,7 @@ version = "0.0.0"
 dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
- "ratatui",
+ "teli",
 ]
 
 [[package]]
@@ -4309,7 +4309,7 @@ dependencies = [
  "colorgrad",
  "crossterm 0.29.0",
  "rand 0.10.2",
- "ratatui",
+ "teli",
 ]
 
 [[package]]
@@ -4472,7 +4472,7 @@ dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
  "rand 0.10.2",
- "ratatui",
+ "teli",
 ]
 
 [[package]]
@@ -4576,7 +4576,7 @@ version = "0.0.0"
 dependencies = [
  "color-eyre",
  "crossterm 0.29.0",
- "ratatui",
+ "teli",
 ]
 
 [[package]]

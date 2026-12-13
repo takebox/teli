@@ -5,12 +5,12 @@
 
 use std::f64::consts::{PI, TAU};
 
-use ratatui::buffer::Buffer;
-use ratatui::layout::Rect;
-use ratatui::style::Color;
-use ratatui::symbols::Marker;
-use ratatui::widgets::canvas::{Canvas, Context, Line, Points};
-use ratatui::widgets::{StatefulWidget, Widget};
+use teli::buffer::Buffer;
+use teli::layout::Rect;
+use teli::style::Color;
+use teli::symbols::Marker;
+use teli::widgets::canvas::{Canvas, Context, Line, Points};
+use teli::widgets::{StatefulWidget, Widget};
 
 use super::Palette;
 

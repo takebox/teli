@@ -1,8 +1,8 @@
 use palette::{IntoColor, Okhsv, Srgb};
-use ratatui::buffer::Buffer;
-use ratatui::layout::Rect;
-use ratatui::style::Color;
-use ratatui::widgets::Widget;
+use teli::buffer::Buffer;
+use teli::layout::Rect;
+use teli::style::Color;
+use teli::widgets::Widget;
 
 /// A widget that renders a color swatch of RGB colors.
 ///

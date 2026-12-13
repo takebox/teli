@@ -1,41 +1,41 @@
-//! Generates a terminal banner for Ratatui releases featuring a Ratatui logo, version info, and
+//! Generates a terminal banner for Teli releases featuring a Teli logo, version info, and
 //! a list of crates.
 //!
 //! Used for README.md, documentation, and release materials. Updated for every release starting
 //! with v0.30.0 "Bryndza".
 //!
-//! This example runs with the Ratatui library code in the branch that you are currently
-//! reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+//! This example runs with the Teli library code in the branch that you are currently
+//! reading. See the [`latest`] branch for the code which works with the most recent Teli
 //! release.
 //!
-//! [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+//! [`latest`]: https://github.com/teli/teli/tree/latest
 
 use std::io::stdout;
 use std::iter::zip;
 
-use ratatui::crossterm::terminal::{EnterAlternateScreen, LeaveAlternateScreen};
-use ratatui::crossterm::{event, execute};
-use ratatui::layout::{Constraint, Flex, Layout, Margin, Rect, Spacing};
-use ratatui::style::{Color, Stylize};
-use ratatui::symbols::merge::MergeStrategy;
-use ratatui::text::Line;
-use ratatui::widgets::{Block, BorderType, Padding, Paragraph, RatatuiLogo};
-use ratatui::{DefaultTerminal, Frame, TerminalOptions, Viewport};
+use teli::crossterm::terminal::{EnterAlternateScreen, LeaveAlternateScreen};
+use teli::crossterm::{event, execute};
+use teli::layout::{Constraint, Flex, Layout, Margin, Rect, Spacing};
+use teli::style::{Color, Stylize};
+use teli::symbols::merge::MergeStrategy;
+use teli::text::Line;
+use teli::widgets::{Block, BorderType, Padding, Paragraph, TeliLogo};
+use teli::{DefaultTerminal, Frame, TerminalOptions, Viewport};
 
 const SEMVER: &str = "0.30.1";
 const RELEASE_NAME: &str = "Bryndza";
 
 const MAIN_DISHES: [&str; 4] = [
-    "> ratatui",
-    "> ratatui-core",
-    "> ratatui-widgets",
-    "> ratatui-macros",
+    "> teli",
+    "> teli-core",
+    "> teli-widgets",
+    "> teli-macros",
 ];
 const BACKENDS: [&str; 4] = [
-    "> ratatui-crossterm",
-    "> ratatui-termion",
-    "> ratatui-termina",
-    "> ratatui-termwiz",
+    "> teli-crossterm",
+    "> teli-termion",
+    "> teli-termina",
+    "> teli-termwiz",
 ];
 
 const FG_COLOR: Color = Color::Rgb(246, 214, 187); // #F6D6BB
@@ -55,11 +55,11 @@ enum Rainbow {
 fn main() -> color_eyre::Result<()> {
     color_eyre::install()?;
     let viewport = Viewport::Fixed(Rect::new(0, 0, 68, 16));
-    let terminal = ratatui::init_with_options(TerminalOptions { viewport });
+    let terminal = teli::init_with_options(TerminalOptions { viewport });
     execute!(stdout(), EnterAlternateScreen).expect("failed to enter alternate screen");
     let result = run(terminal);
     execute!(stdout(), LeaveAlternateScreen).expect("failed to leave alternate screen");
-    ratatui::restore();
+    teli::restore();
     result
 }
 
@@ -103,12 +103,12 @@ fn render_logo(frame: &mut Frame, area: Rect) {
             let color = rainbow.gradient_color(row_index);
             frame.render_widget(Block::new().style(color), letter_area);
         }
-        // Render the Ratatui logo truncated.
-        frame.render_widget(RatatuiLogo::small(), row);
+        // Render the Teli logo truncated.
+        frame.render_widget(TeliLogo::small(), row);
     }
 
     frame.render_widget(Block::new().style(FG_COLOR), logo_area);
-    frame.render_widget(RatatuiLogo::small(), logo_area);
+    frame.render_widget(TeliLogo::small(), logo_area);
     frame.render_widget(format!("v{SEMVER} \"{RELEASE_NAME}\"").dim(), version_area);
 }
 

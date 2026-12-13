@@ -10,7 +10,7 @@ color-eyre.workspace = true
 colorgrad = { version = "0.8", features = ["preset"] }
 crossterm.workspace = true
 rand.workspace = true
-ratatui.workspace = true
+teli.workspace = true
 
 [lints]
 workspace = true

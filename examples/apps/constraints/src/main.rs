@@ -1,23 +1,23 @@
-/// A Ratatui example that demonstrates different types of constraints.
+/// A Teli example that demonstrates different types of constraints.
 ///
-/// This example runs with the Ratatui library code in the branch that you are currently
-/// reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+/// This example runs with the Teli library code in the branch that you are currently
+/// reading. See the [`latest`] branch for the code which works with the most recent Teli
 /// release.
 ///
-/// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+/// [`latest`]: https://github.com/teli/teli/tree/latest
 use color_eyre::Result;
 use crossterm::event::{self, KeyCode};
-use ratatui::buffer::Buffer;
-use ratatui::layout::Constraint::{self, Fill, Length, Max, Min, Percentage, Ratio};
-use ratatui::layout::{Layout, Rect};
-use ratatui::style::palette::tailwind;
-use ratatui::style::{Color, Modifier, Style, Stylize};
-use ratatui::text::Line;
-use ratatui::widgets::{
+use teli::buffer::Buffer;
+use teli::layout::Constraint::{self, Fill, Length, Max, Min, Percentage, Ratio};
+use teli::layout::{Layout, Rect};
+use teli::style::palette::tailwind;
+use teli::style::{Color, Modifier, Style, Stylize};
+use teli::text::Line;
+use teli::widgets::{
     Block, Padding, Paragraph, Scrollbar, ScrollbarOrientation, ScrollbarState, StatefulWidget,
     Tabs, Widget,
 };
-use ratatui::{DefaultTerminal, symbols};
+use teli::{DefaultTerminal, symbols};
 use strum::{Display, EnumIter, FromRepr, IntoEnumIterator};
 
 const SPACER_HEIGHT: u16 = 0;
@@ -36,7 +36,7 @@ const FILL_COLOR: Color = tailwind::SLATE.c950;
 
 fn main() -> Result<()> {
     color_eyre::install()?;
-    ratatui::run(|terminal| App::default().run(terminal))
+    teli::run(|terminal| App::default().run(terminal))
 }
 
 #[derive(Default, Clone, Copy)]

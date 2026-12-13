@@ -1,9 +1,9 @@
 use itertools::Itertools;
-use ratatui::buffer::Buffer;
-use ratatui::layout::{Alignment, Constraint, Layout, Margin, Rect};
-use ratatui::style::{Style, Stylize};
-use ratatui::text::Line;
-use ratatui::widgets::{
+use teli::buffer::Buffer;
+use teli::layout::{Alignment, Constraint, Layout, Margin, Rect};
+use teli::style::{Style, Stylize};
+use teli::text::Line;
+use teli::widgets::{
     Block, Clear, Padding, Paragraph, Row, Scrollbar, ScrollbarOrientation, ScrollbarState,
     StatefulWidget, Table, TableState, Widget, Wrap,
 };

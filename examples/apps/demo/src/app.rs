@@ -1,6 +1,6 @@
 use rand::distr::{Distribution, Uniform};
 use rand::rngs::ThreadRng;
-use ratatui::widgets::ListState;
+use teli::widgets::ListState;
 
 const TASKS: [&str; 24] = [
     "Item1", "Item2", "Item3", "Item4", "Item5", "Item6", "Item7", "Item8", "Item9", "Item10",

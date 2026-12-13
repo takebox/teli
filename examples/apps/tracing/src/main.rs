@@ -1,6 +1,6 @@
-/// A simple example demonstrating how to use the [tracing] with Ratatui to log to a file.
+/// A simple example demonstrating how to use the [tracing] with Teli to log to a file.
 ///
-/// This example demonstrates how to use the [tracing] crate with Ratatui to log to a file. The
+/// This example demonstrates how to use the [tracing] crate with Teli to log to a file. The
 /// example sets up a simple logger that logs to a file named `tracing.log` in the current
 /// directory.
 ///
@@ -13,18 +13,18 @@
 /// [tracing]: https://crates.io/crates/tracing
 /// [tui-logger]: https://crates.io/crates/tui-logger
 ///
-/// This example runs with the Ratatui library code in the branch that you are currently
-/// reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+/// This example runs with the Teli library code in the branch that you are currently
+/// reading. See the [`latest`] branch for the code which works with the most recent Teli
 /// release.
 ///
-/// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+/// [`latest`]: https://github.com/teli/teli/tree/latest
 use std::{fs::File, time::Duration};
 
 use color_eyre::Result;
 use color_eyre::eyre::Context;
 use crossterm::event::{self, Event, KeyCode};
-use ratatui::Frame;
-use ratatui::widgets::{Block, Paragraph};
+use teli::Frame;
+use teli::widgets::{Block, Paragraph};
 use tracing::{Level, debug, info, instrument, trace};
 use tracing_appender::non_blocking;
 use tracing_appender::non_blocking::WorkerGuard;
@@ -36,13 +36,13 @@ fn main() -> Result<()> {
     let _guard = init_tracing()?;
     info!("Starting tracing example");
 
-    let mut terminal = ratatui::init();
+    let mut terminal = teli::init();
     let mut events = vec![]; // a buffer to store the recent events to display in the UI
     while !should_exit(&events) {
         handle_events(&mut events)?;
         terminal.draw(|frame| render(frame, &events))?;
     }
-    ratatui::restore();
+    teli::restore();
 
     info!("Exiting tracing example");
     println!("See the tracing.log file for the logs");

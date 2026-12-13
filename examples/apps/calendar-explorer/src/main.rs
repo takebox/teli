@@ -1,28 +1,28 @@
-//! A Ratatui example that demonstrates how to render calendar with different styles.
+//! A Teli example that demonstrates how to render calendar with different styles.
 //!
 //! Marks the holidays and seasons on the calendar.
 //!
-//! This example runs with the Ratatui library code in the branch that you are currently reading.
-//! See the [`latest`] branch for the code which works with the most recent Ratatui release.
+//! This example runs with the Teli library code in the branch that you are currently reading.
+//! See the [`latest`] branch for the code which works with the most recent Teli release.
 //!
-//! [`latest`]: https://github.com/ratatui/ratatui/tree/latest
-//! [`BarChart`]: https://docs.rs/ratatui/latest/ratatui/widgets/struct.BarChart.html
+//! [`latest`]: https://github.com/teli/teli/tree/latest
+//! [`BarChart`]: https://docs.rs/teli/latest/teli/widgets/struct.BarChart.html
 
 use std::fmt;
 
 use color_eyre::Result;
 use crossterm::event::{self, KeyCode};
-use ratatui::layout::{Constraint, Layout, Margin, Rect};
-use ratatui::style::{Color, Modifier, Style, Stylize};
-use ratatui::text::{Line, Text};
-use ratatui::widgets::calendar::{CalendarEventStore, Monthly};
-use ratatui::{DefaultTerminal, Frame};
+use teli::layout::{Constraint, Layout, Margin, Rect};
+use teli::style::{Color, Modifier, Style, Stylize};
+use teli::text::{Line, Text};
+use teli::widgets::calendar::{CalendarEventStore, Monthly};
+use teli::{DefaultTerminal, Frame};
 use time::ext::NumericalDuration;
 use time::{Date, Month, OffsetDateTime};
 
 fn main() -> Result<()> {
     color_eyre::install()?;
-    ratatui::run(run)
+    teli::run(run)
 }
 
 /// Run the application.

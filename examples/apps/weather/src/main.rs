@@ -1,27 +1,27 @@
-//! A Ratatui example that demonstrates how to render weather data using [`BarChart`] widget.
+//! A Teli example that demonstrates how to render weather data using [`BarChart`] widget.
 //!
 //! Generates random temperature data for each hour of the day and renders it as a vertical bar.
 //!
-//! This example runs with the Ratatui library code in the branch that you are currently reading.
-//! See the [`latest`] branch for the code which works with the most recent Ratatui release.
+//! This example runs with the Teli library code in the branch that you are currently reading.
+//! See the [`latest`] branch for the code which works with the most recent Teli release.
 //!
-//! [`latest`]: https://github.com/ratatui/ratatui/tree/latest
-//! [`BarChart`]: https://docs.rs/ratatui/latest/ratatui/widgets/struct.BarChart.html
+//! [`latest`]: https://github.com/teli/teli/tree/latest
+//! [`BarChart`]: https://docs.rs/teli/latest/teli/widgets/struct.BarChart.html
 
 use color_eyre::Result;
 use crossterm::event;
 use rand::{RngExt, rng};
-use ratatui::Frame;
-use ratatui::layout::{Constraint, Layout};
-use ratatui::style::{Color, Style, Stylize};
-use ratatui::text::Line;
-use ratatui::widgets::{Bar, BarChart, BarGroup};
+use teli::Frame;
+use teli::layout::{Constraint, Layout};
+use teli::style::{Color, Style, Stylize};
+use teli::text::Line;
+use teli::widgets::{Bar, BarChart, BarGroup};
 
 fn main() -> Result<()> {
     color_eyre::install()?;
 
     let temperatures: Vec<u8> = (0..24).map(|_| rng().random_range(50..90)).collect();
-    ratatui::run(|terminal| {
+    teli::run(|terminal| {
         loop {
             terminal.draw(|frame| render(frame, &temperatures))?;
             if event::read()?.is_key_press() {

@@ -5,23 +5,23 @@
 //! `StackContainer` with a vertical layout. The `StackContainer` widget renders each of its
 //! child widgets in the order they were added.
 //!
-//! This example runs with the Ratatui library code in the branch that you are currently
-//! reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+//! This example runs with the Teli library code in the branch that you are currently
+//! reading. See the [`latest`] branch for the code which works with the most recent Teli
 //! release.
 //!
-//! [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+//! [`latest`]: https://github.com/teli/teli/tree/latest
 use std::iter::zip;
 
 use color_eyre::Result;
 use crossterm::event;
-use ratatui::Frame;
-use ratatui::buffer::Buffer;
-use ratatui::layout::{Constraint, Direction, Layout, Rect};
-use ratatui::widgets::{Block, Paragraph, Widget, WidgetRef};
+use teli::Frame;
+use teli::buffer::Buffer;
+use teli::layout::{Constraint, Direction, Layout, Rect};
+use teli::widgets::{Block, Paragraph, Widget, WidgetRef};
 
 fn main() -> Result<()> {
     color_eyre::install()?;
-    ratatui::run(|terminal| {
+    teli::run(|terminal| {
         loop {
             terminal.draw(render)?;
             if event::read()?.is_key_press() {

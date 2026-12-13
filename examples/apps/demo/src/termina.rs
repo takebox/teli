@@ -3,11 +3,11 @@ use std::error::Error;
 use std::io::Write as _;
 use std::time::{Duration, Instant};
 
-use ratatui::Terminal;
-use ratatui::backend::TerminaBackend;
-use ratatui::termina::escape::csi::{self, Csi};
-use ratatui::termina::event::{KeyCode, KeyEventKind};
-use ratatui::termina::{Event, EventReader, PlatformTerminal, Terminal as _};
+use teli::Terminal;
+use teli::backend::TerminaBackend;
+use teli::termina::escape::csi::{self, Csi};
+use teli::termina::event::{KeyCode, KeyEventKind};
+use teli::termina::{Event, EventReader, PlatformTerminal, Terminal as _};
 
 use crate::app::App;
 use crate::ui;

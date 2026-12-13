@@ -16,7 +16,7 @@ impl Run for Coverage {
             "llvm-cov",
             "--workspace",
             "--exclude",
-            "ratatui-crossterm",
+            "teli-crossterm",
             "--all-features",
             "--no-report",
         ];
@@ -25,7 +25,7 @@ impl Run for Coverage {
         }
         run_cargo(args)?;
 
-        let mut args = vec!["llvm-cov", "--package", "ratatui-crossterm", "--no-report"];
+        let mut args = vec!["llvm-cov", "--package", "teli-crossterm", "--no-report"];
         if self.lib {
             args.push("--lib");
         }

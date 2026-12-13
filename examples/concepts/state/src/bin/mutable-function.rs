@@ -4,11 +4,11 @@
 //! functions that accept mutable state references. This pattern works well for simple applications
 //! and prototypes where you don't need the complexity of widget traits.
 //!
-//! This example runs with the Ratatui library code in the branch that you are currently
-//! reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+//! This example runs with the Teli library code in the branch that you are currently
+//! reading. See the [`latest`] branch for the code which works with the most recent Teli
 //! release.
 //!
-//! [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+//! [`latest`]: https://github.com/teli/teli/tree/latest
 //!
 //! ## When to Use This Pattern
 //!
@@ -37,8 +37,8 @@
 //! State is managed at the application level and passed to render functions as needed.
 //! This approach works well when state is simple and doesn't need complex organization.
 
-use ratatui::Frame;
-use ratatui_state_examples::is_exit_key_pressed;
+use teli::Frame;
+use teli_state_examples::is_exit_key_pressed;
 
 /// Demonstrates the render function pattern for mutable state management.
 ///
@@ -46,7 +46,7 @@ use ratatui_state_examples::is_exit_key_pressed;
 /// updating the counter on each render cycle until the user exits.
 fn main() -> color_eyre::Result<()> {
     color_eyre::install()?;
-    ratatui::run(|terminal| {
+    teli::run(|terminal| {
         let mut counter = 0;
         loop {
             terminal.draw(|frame| render(frame, &mut counter))?;

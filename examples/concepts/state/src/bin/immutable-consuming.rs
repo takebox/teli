@@ -1,27 +1,27 @@
 //! # Consuming Widget Pattern with Immutable State
 //!
 //! This example demonstrates implementing the `Widget` trait directly on the widget type,
-//! causing it to be consumed when rendered. This was the original pattern in Ratatui and
+//! causing it to be consumed when rendered. This was the original pattern in Teli and
 //! is still commonly used, especially for simple widgets that are created fresh each frame.
 //!
-//! This example runs with the Ratatui library code in the branch that you are currently
-//! reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+//! This example runs with the Teli library code in the branch that you are currently
+//! reading. See the [`latest`] branch for the code which works with the most recent Teli
 //! release.
 //!
-//! [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+//! [`latest`]: https://github.com/teli/teli/tree/latest
 //!
 //! ## When to Use This Pattern
 //!
 //! - You're working with existing code that uses this pattern
 //! - Your widgets are simple and created fresh each frame
-//! - You want maximum compatibility with older Ratatui code
+//! - You want maximum compatibility with older Teli code
 //! - You don't need to reuse widget instances
 //!
 //! ## Trade-offs
 //!
 //! **Pros:**
 //! - Simple - straightforward implementation
-//! - Compatible - works with all Ratatui versions
+//! - Compatible - works with all Teli versions
 //! - Familiar - widely used pattern in existing code
 //! - No borrowing - no need to manage references
 //!
@@ -35,10 +35,10 @@
 //! The widget implements `Widget` directly on the owned type, meaning it's consumed
 //! when rendered and must be recreated for subsequent renders.
 
-use ratatui::buffer::Buffer;
-use ratatui::layout::Rect;
-use ratatui::widgets::Widget;
-use ratatui_state_examples::is_exit_key_pressed;
+use teli::buffer::Buffer;
+use teli::layout::Rect;
+use teli::widgets::Widget;
+use teli_state_examples::is_exit_key_pressed;
 
 /// Demonstrates the consuming widget pattern for immutable state rendering.
 ///
@@ -46,7 +46,7 @@ use ratatui_state_examples::is_exit_key_pressed;
 /// pattern works with immutable state that's managed externally.
 fn main() -> color_eyre::Result<()> {
     color_eyre::install()?;
-    ratatui::run(|terminal| {
+    teli::run(|terminal| {
         let mut count = 0;
         loop {
             terminal.draw(|frame| {

@@ -93,14 +93,14 @@ jobs:
     runs-on: ubuntu-latest
     # cargo-udeps requires nightly; pin it so nightly lint changes do not break CI unexpectedly.
     env:
-      RATATUI_NIGHTLY_TOOLCHAIN: nightly-2026-07-14
+      TELI_NIGHTLY_TOOLCHAIN: nightly-2026-07-14
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772 # master
         with:
-          toolchain: ${{ env.RATATUI_NIGHTLY_TOOLCHAIN }}
+          toolchain: ${{ env.TELI_NIGHTLY_TOOLCHAIN }}
       - uses: taiki-e/install-action@a6b2e2dcd845ddd7f509ce4f3ed3d922b80cc5d9 # v2.84.0
         with:
           tool: cargo-udeps
@@ -148,7 +148,7 @@ jobs:
             '!target'
 
   # Run cargo coverage. This will generate a coverage report and upload it to codecov.
-  # <https://app.codecov.io/gh/ratatui/ratatui>
+  # <https://app.codecov.io/gh/teli/teli>
   coverage:
     name: Coverage Report
     runs-on: ubuntu-latest
@@ -224,14 +224,14 @@ jobs:
           targets: x86_64-unknown-none
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
       # This makes it easier to debug the exact versions of the dependencies
-      - run: cargo tree --target x86_64-unknown-none -p ratatui-core
-      - run: cargo tree --target x86_64-unknown-none -p ratatui-widgets
-      - run: cargo tree --target x86_64-unknown-none -p ratatui-macros
-      - run: cargo tree --target x86_64-unknown-none -p ratatui --no-default-features
-      - run: cargo build --target x86_64-unknown-none -p ratatui-core
-      - run: cargo build --target x86_64-unknown-none -p ratatui-widgets
-      - run: cargo build --target x86_64-unknown-none -p ratatui-macros
-      - run: cargo build --target x86_64-unknown-none -p ratatui --no-default-features
+      - run: cargo tree --target x86_64-unknown-none -p teli-core
+      - run: cargo tree --target x86_64-unknown-none -p teli-widgets
+      - run: cargo tree --target x86_64-unknown-none -p teli-macros
+      - run: cargo tree --target x86_64-unknown-none -p teli --no-default-features
+      - run: cargo build --target x86_64-unknown-none -p teli-core
+      - run: cargo build --target x86_64-unknown-none -p teli-widgets
+      - run: cargo build --target x86_64-unknown-none -p teli-macros
+      - run: cargo build --target x86_64-unknown-none -p teli --no-default-features
 
   # Check if README.md is up-to-date with the crate's documentation.
   check-readme:

@@ -1,7 +1,7 @@
-use ratatui::buffer::Buffer;
-use ratatui::layout::{Alignment, Constraint, Layout, Margin, Rect};
-use ratatui::widgets::{
-    Block, Borders, Clear, MascotEyeColor, Padding, Paragraph, RatatuiMascot, Widget, Wrap,
+use teli::buffer::Buffer;
+use teli::layout::{Alignment, Constraint, Layout, Margin, Rect};
+use teli::widgets::{
+    Block, Borders, Clear, MascotEyeColor, Padding, Paragraph, TeliMascot, Widget, Wrap,
 };
 
 use crate::{RgbSwatch, THEME};
@@ -32,7 +32,7 @@ impl Widget for AboutTab {
         } else {
             MascotEyeColor::Red
         };
-        RatatuiMascot::default().set_eye(eye_state).render(
+        TeliMascot::default().set_eye(eye_state).render(
             logo_area.inner(Margin {
                 vertical: 0,
                 horizontal: 2,
@@ -55,13 +55,13 @@ fn render_crate_description(area: Rect, buf: &mut Buffer) {
     });
     let text = "- cooking up terminal user interfaces -
 
-    Ratatui is a Rust crate that provides widgets (e.g. Paragraph, Table) and draws them to the \
+    Teli is a Rust crate that provides widgets (e.g. Paragraph, Table) and draws them to the \
     screen efficiently every frame.";
     Paragraph::new(text)
         .style(THEME.description)
         .block(
             Block::new()
-                .title(" Ratatui ")
+                .title(" Teli ")
                 .title_alignment(Alignment::Center)
                 .borders(Borders::TOP)
                 .border_style(THEME.description_title)

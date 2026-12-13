@@ -4,11 +4,11 @@
 //! This pattern is ideal for complex applications where you need clean separation of concerns
 //! and want to leverage the benefits of the StatefulWidget pattern at multiple levels.
 //!
-//! This example runs with the Ratatui library code in the branch that you are currently
-//! reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+//! This example runs with the Teli library code in the branch that you are currently
+//! reading. See the [`latest`] branch for the code which works with the most recent Teli
 //! release.
 //!
-//! [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+//! [`latest`]: https://github.com/teli/teli/tree/latest
 //!
 //! ## When to Use This Pattern
 //!
@@ -24,7 +24,7 @@
 //! - Highly composable and reusable widgets
 //! - Easy to test individual widgets and their state
 //! - Scales well with application complexity
-//! - Follows idiomatic Ratatui patterns
+//! - Follows idiomatic Teli patterns
 //!
 //! **Cons:**
 //! - More boilerplate code than simpler patterns
@@ -38,11 +38,11 @@
 //! functionality to child widgets like `Counter`. Each widget is responsible for its own
 //! state type and rendering logic, making the system highly modular.
 
-use ratatui::DefaultTerminal;
-use ratatui::buffer::Buffer;
-use ratatui::layout::Rect;
-use ratatui::widgets::{StatefulWidget, Widget};
-use ratatui_state_examples::is_exit_key_pressed;
+use teli::DefaultTerminal;
+use teli::buffer::Buffer;
+use teli::layout::Rect;
+use teli::widgets::{StatefulWidget, Widget};
+use teli_state_examples::is_exit_key_pressed;
 
 /// Demonstrates the nested StatefulWidget pattern for mutable state management.
 ///
@@ -50,7 +50,7 @@ use ratatui_state_examples::is_exit_key_pressed;
 /// updating the counter on each render cycle until the user exits.
 fn main() -> color_eyre::Result<()> {
     color_eyre::install()?;
-    ratatui::run(App::run)
+    teli::run(App::run)
 }
 
 /// The main application widget using the StatefulWidget pattern.

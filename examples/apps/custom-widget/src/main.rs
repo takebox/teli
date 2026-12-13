@@ -1,11 +1,11 @@
-/// A Ratatui example that demonstrates how to create a custom widget that can be interacted
+/// A Teli example that demonstrates how to create a custom widget that can be interacted
 /// with using the mouse.
 ///
-/// This example runs with the Ratatui library code in the branch that you are currently
-/// reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+/// This example runs with the Teli library code in the branch that you are currently
+/// reading. See the [`latest`] branch for the code which works with the most recent Teli
 /// release.
 ///
-/// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+/// [`latest`]: https://github.com/teli/teli/tree/latest
 use std::{io::stdout, ops::ControlFlow, time::Duration};
 
 use color_eyre::Result;
@@ -14,19 +14,19 @@ use crossterm::event::{
     MouseEvent, MouseEventKind,
 };
 use crossterm::execute;
-use ratatui::buffer::Buffer;
-use ratatui::layout::{Constraint, Flex, Layout, Rect};
-use ratatui::style::{Color, Style};
-use ratatui::text::Line;
-use ratatui::widgets::{Paragraph, Widget};
-use ratatui::{DefaultTerminal, Frame};
+use teli::buffer::Buffer;
+use teli::layout::{Constraint, Flex, Layout, Rect};
+use teli::style::{Color, Style};
+use teli::text::Line;
+use teli::widgets::{Paragraph, Widget};
+use teli::{DefaultTerminal, Frame};
 
 fn main() -> Result<()> {
     color_eyre::install()?;
-    let terminal = ratatui::init();
+    let terminal = teli::init();
     execute!(stdout(), EnableMouseCapture)?;
     let app_result = run(terminal);
-    ratatui::restore();
+    teli::restore();
     if let Err(err) = execute!(stdout(), DisableMouseCapture) {
         eprintln!("Error disabling mouse capture: {err}");
     }

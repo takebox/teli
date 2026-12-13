@@ -1,22 +1,22 @@
-# Ratatui Architecture
+# Teli Architecture
 
-This document provides a comprehensive overview of Ratatui's architecture and crate
+This document provides a comprehensive overview of Teli's architecture and crate
 organization, introduced in version 0.30.0.
 
 ## Overview
 
-Starting with Ratatui 0.30.0, the project was reorganized from a single monolithic crate into
+Starting with Teli 0.30.0, the project was reorganized from a single monolithic crate into
 a modular workspace consisting of multiple specialized crates. This architectural decision was
 made to improve modularity, reduce compilation times, enable more flexible dependency
 management, and provide better API stability for third-party widget libraries.
 
 ## Crate Organization
 
-The Ratatui project is now organized as a Cargo workspace containing the following crates:
+The Teli project is now organized as a Cargo workspace containing the following crates:
 
 ### Core Crates
 
-#### `ratatui` (Main Crate)
+#### `teli` (Main Crate)
 
 - **Purpose**: The main entry point that most applications should use
 - **Contents**: Re-exports everything from other crates for convenience, plus experimental features
@@ -28,9 +28,9 @@ The Ratatui project is now organized as a Cargo workspace containing the followi
   - Terminal management
   - Experimental `WidgetRef` and `StatefulWidgetRef` traits
 
-#### `ratatui-core`
+#### `teli-core`
 
-- **Purpose**: Foundational types and traits for the Ratatui ecosystem
+- **Purpose**: Foundational types and traits for the Teli ecosystem
 - **Contents**: Core widget traits, text types, buffer, layout, style, and symbols
 - **Target Users**: Widget library authors, minimalist projects
 - **Key Features**:
@@ -41,7 +41,7 @@ The Ratatui project is now organized as a Cargo workspace containing the followi
   - Style and color definitions
   - Symbol collections
 
-#### `ratatui-widgets`
+#### `teli-widgets`
 
 - **Purpose**: Built-in widget implementations
 - **Contents**: All standard widgets like `Block`, `Paragraph`, `List`, `Chart`, etc.
@@ -53,26 +53,26 @@ The Ratatui project is now organized as a Cargo workspace containing the followi
 
 ### Backend Crates
 
-#### `ratatui-crossterm`
+#### `teli-crossterm`
 
 - **Purpose**: Crossterm backend implementation
 - **Contents**: Cross-platform terminal backend using the `crossterm` crate
 - **Target Users**: Applications targeting multiple platforms
 
-#### `ratatui-termion`
+#### `teli-termion`
 
 - **Purpose**: Termion backend implementation
 - **Contents**: Unix-specific terminal backend using the `termion` crate
 - **Target Users**: Unix-specific applications requiring low-level control
 
-#### `ratatui-termina`
+#### `teli-termina`
 
 - **Purpose**: Termina backend implementation
 - **Contents**: Backend for values implementing `termina::Terminal`
 - **Target Users**: Applications that use Termina events or typed escape sequences alongside
-  Ratatui rendering
+  Teli rendering
 
-#### `ratatui-termwiz`
+#### `teli-termwiz`
 
 - **Purpose**: Termwiz backend implementation
 - **Contents**: Terminal backend using the `termwiz` crate
@@ -80,7 +80,7 @@ The Ratatui project is now organized as a Cargo workspace containing the followi
 
 ### Utility Crates
 
-#### `ratatui-macros`
+#### `teli-macros`
 
 - **Purpose**: Declarative macros for common patterns and boilerplate reduction
 - **Contents**: Macros for common patterns and boilerplate reduction
@@ -89,22 +89,22 @@ The Ratatui project is now organized as a Cargo workspace containing the followi
 ## Dependency Relationships
 
 ```text
-ratatui
-├── ratatui-core
-├── ratatui-widgets → ratatui-core
-├── ratatui-crossterm → ratatui-core
-├── ratatui-termion → ratatui-core
-├── ratatui-termina → ratatui-core
-├── ratatui-termwiz → ratatui-core
-└── ratatui-macros
+teli
+├── teli-core
+├── teli-widgets → teli-core
+├── teli-crossterm → teli-core
+├── teli-termion → teli-core
+├── teli-termina → teli-core
+├── teli-termwiz → teli-core
+└── teli-macros
 ```
 
 ### Key Dependencies
 
-- **ratatui-core**: Foundation for all other crates
-- **ratatui-widgets**: Depends on `ratatui-core` for widget traits and types
-- **Backend crates**: Each depends on `ratatui-core` for backend traits and types
-- **ratatui**: Depends on all other crates and re-exports their public APIs
+- **teli-core**: Foundation for all other crates
+- **teli-widgets**: Depends on `teli-core` for widget traits and types
+- **Backend crates**: Each depends on `teli-core` for backend traits and types
+- **teli**: Depends on all other crates and re-exports their public APIs
 
 ## Design Principles
 
@@ -112,11 +112,11 @@ ratatui
 
 The modular architecture provides different levels of API stability:
 
-- **ratatui-core**: Designed for maximum stability to minimize breaking changes for widget
+- **teli-core**: Designed for maximum stability to minimize breaking changes for widget
   libraries
-- **ratatui-widgets**: Focused on widget implementations with moderate stability requirements
+- **teli-widgets**: Focused on widget implementations with moderate stability requirements
 - **Backend crates**: Isolated from core changes, allowing backend-specific updates
-- **ratatui**: Main crate that can evolve more freely while maintaining backward compatibility
+- **teli**: Main crate that can evolve more freely while maintaining backward compatibility
   through re-exports
 
 ### Compilation Performance
@@ -129,19 +129,19 @@ The split architecture enables:
 
 ### Ecosystem Benefits
 
-- **Widget Library Authors**: Can depend on stable `ratatui-core` without frequent updates
-- **Application Developers**: Can use the convenient `ratatui` crate with everything included
-- **Minimalist Projects**: Can use only `ratatui-core` for lightweight applications
+- **Widget Library Authors**: Can depend on stable `teli-core` without frequent updates
+- **Application Developers**: Can use the convenient `teli` crate with everything included
+- **Minimalist Projects**: Can use only `teli-core` for lightweight applications
 
 ## Migration Guide
 
 ### For Application Developers
 
-Most applications should continue using the main `ratatui` crate with minimal changes:
+Most applications should continue using the main `teli` crate with minimal changes:
 
 ```rust
 // No changes needed - everything is re-exported
-use ratatui::{
+use teli::{
     widgets::{Block, Paragraph},
     layout::{Layout, Constraint},
     Terminal,
@@ -150,18 +150,18 @@ use ratatui::{
 
 ### For Widget Library Authors
 
-Consider migrating to `ratatui-core` for better stability:
+Consider migrating to `teli-core` for better stability:
 
 ```rust
 // Before (0.29.x and earlier)
-use ratatui::{
+use teli::{
     widgets::{Widget, StatefulWidget},
     buffer::Buffer,
     layout::Rect,
 };
 
 // After (0.30.0+)
-use ratatui_core::{
+use teli_core::{
     widgets::{Widget, StatefulWidget},
     buffer::Buffer,
     layout::Rect,
@@ -170,7 +170,7 @@ use ratatui_core::{
 
 ### Backwards Compatibility
 
-All existing code using the `ratatui` crate will continue to work unchanged, as the main crate
+All existing code using the `teli` crate will continue to work unchanged, as the main crate
 re-exports all public APIs from the specialized crates.
 
 ## Future Considerations
@@ -192,20 +192,20 @@ independent versioning once the API stabilizes further.
 This architecture was developed through extensive discussion and implementation across multiple
 PRs:
 
-- [Issue #1388](https://github.com/ratatui/ratatui/issues/1388): Original RFC for modularization
-- [PR #1459](https://github.com/ratatui/ratatui/pull/1459): Move ratatui crate into workspace
+- [Issue #1388](https://github.com/teli/teli/issues/1388): Original RFC for modularization
+- [PR #1459](https://github.com/teli/teli/pull/1459): Move teli crate into workspace
   folder
-- [PR #1460](https://github.com/ratatui/ratatui/pull/1460): Move core types to ratatui-core
-- [PR #1474](https://github.com/ratatui/ratatui/pull/1474): Move widgets into ratatui-widgets
+- [PR #1460](https://github.com/teli/teli/pull/1460): Move core types to teli-core
+- [PR #1474](https://github.com/teli/teli/pull/1474): Move widgets into teli-widgets
   crate
 
 ## Contributing
 
-When contributing to the Ratatui project, please consider:
+When contributing to the Teli project, please consider:
 
-- **Core changes**: Submit PRs against `ratatui-core` for fundamental improvements
-- **Widget changes**: Submit PRs against `ratatui-widgets` for widget-specific improvements
+- **Core changes**: Submit PRs against `teli-core` for fundamental improvements
+- **Widget changes**: Submit PRs against `teli-widgets` for widget-specific improvements
 - **Backend changes**: Submit PRs against the appropriate backend crate
-- **Integration changes**: Submit PRs against the main `ratatui` crate
+- **Integration changes**: Submit PRs against the main `teli` crate
 
 See the [CONTRIBUTING.md](CONTRIBUTING.md) guide for more details on the contribution process.

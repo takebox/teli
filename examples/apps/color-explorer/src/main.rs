@@ -1,25 +1,25 @@
-//! A Ratatui example that demonstrates how to handle colors.
+//! A Teli example that demonstrates how to handle colors.
 //!
-//! This example shows all the colors supported by Ratatui. It will render a grid of foreground
+//! This example shows all the colors supported by Teli. It will render a grid of foreground
 //! and background colors with their names and indexes.
 //!
-//! This example runs with the Ratatui library code in the branch that you are currently reading.
-//! See the [`latest`] branch for the code which works with the most recent Ratatui release.
+//! This example runs with the Teli library code in the branch that you are currently reading.
+//! See the [`latest`] branch for the code which works with the most recent Teli release.
 //!
-//! [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+//! [`latest`]: https://github.com/teli/teli/tree/latest
 
 use color_eyre::Result;
 use crossterm::event;
 use itertools::Itertools;
-use ratatui::Frame;
-use ratatui::layout::{Alignment, Constraint, Layout, Rect};
-use ratatui::style::{Color, Style, Stylize};
-use ratatui::text::Line;
-use ratatui::widgets::{Block, Borders, Paragraph};
+use teli::Frame;
+use teli::layout::{Alignment, Constraint, Layout, Rect};
+use teli::style::{Color, Style, Stylize};
+use teli::text::Line;
+use teli::widgets::{Block, Borders, Paragraph};
 
 fn main() -> Result<()> {
     color_eyre::install()?;
-    ratatui::run(|terminal| {
+    teli::run(|terminal| {
         loop {
             terminal.draw(render)?;
             if event::read()?.is_key_press() {

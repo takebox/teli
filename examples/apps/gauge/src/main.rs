@@ -1,21 +1,21 @@
-/// A Ratatui example that demonstrates different types of gauges.
+/// A Teli example that demonstrates different types of gauges.
 ///
-/// This example runs with the Ratatui library code in the branch that you are currently
-/// reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+/// This example runs with the Teli library code in the branch that you are currently
+/// reading. See the [`latest`] branch for the code which works with the most recent Teli
 /// release.
 ///
-/// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+/// [`latest`]: https://github.com/teli/teli/tree/latest
 use std::time::Duration;
 
 use color_eyre::Result;
 use crossterm::event::{self, KeyCode};
-use ratatui::DefaultTerminal;
-use ratatui::buffer::Buffer;
-use ratatui::layout::{Alignment, Constraint, Layout, Rect};
-use ratatui::style::palette::tailwind;
-use ratatui::style::{Color, Style, Stylize};
-use ratatui::text::{Line, Span};
-use ratatui::widgets::{Block, Borders, Gauge, Padding, Paragraph, Widget};
+use teli::DefaultTerminal;
+use teli::buffer::Buffer;
+use teli::layout::{Alignment, Constraint, Layout, Rect};
+use teli::style::palette::tailwind;
+use teli::style::{Color, Style, Stylize};
+use teli::text::{Line, Span};
+use teli::widgets::{Block, Borders, Gauge, Padding, Paragraph, Widget};
 
 const GAUGE1_COLOR: Color = tailwind::RED.c800;
 const GAUGE2_COLOR: Color = tailwind::GREEN.c800;
@@ -43,7 +43,7 @@ enum AppState {
 
 fn main() -> Result<()> {
     color_eyre::install()?;
-    ratatui::run(|terminal| App::default().run(terminal))
+    teli::run(|terminal| App::default().run(terminal))
 }
 
 impl App {
@@ -119,7 +119,7 @@ impl Widget for &App {
 }
 
 fn render_header(area: Rect, buf: &mut Buffer) {
-    Paragraph::new("Ratatui Gauge Example")
+    Paragraph::new("Teli Gauge Example")
         .bold()
         .alignment(Alignment::Center)
         .fg(CUSTOM_LABEL_COLOR)

@@ -1,4 +1,4 @@
-//! A Ratatui example that demonstrates 3D perspective projection in the terminal.
+//! A Teli example that demonstrates 3D perspective projection in the terminal.
 //!
 //! This example visualizes an implied volatility surface as an interactive 3D wireframe
 //! using Braille canvas for high-resolution rendering. It demonstrates rotation matrices,
@@ -12,17 +12,17 @@ use std::time::{Duration, Instant};
 use color_eyre::Result;
 use crossterm::event::{self, KeyCode, KeyEventKind, KeyModifiers};
 use display::{Surface3D, VolatilitySurface};
-use ratatui::layout::{Constraint, Layout, Rect};
-use ratatui::style::palette::tailwind::SLATE;
-use ratatui::style::{Style, Stylize};
-use ratatui::text::Line;
-use ratatui::widgets::Paragraph;
-use ratatui::{DefaultTerminal, Frame};
+use teli::layout::{Constraint, Layout, Rect};
+use teli::style::palette::tailwind::SLATE;
+use teli::style::{Style, Stylize};
+use teli::text::Line;
+use teli::widgets::Paragraph;
+use teli::{DefaultTerminal, Frame};
 use volatility::VolatilityEngine;
 
 fn main() -> Result<()> {
     color_eyre::install()?;
-    ratatui::run(|terminal| App::new().run(terminal))
+    teli::run(|terminal| App::new().run(terminal))
 }
 
 struct App {

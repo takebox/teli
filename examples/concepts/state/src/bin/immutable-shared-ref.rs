@@ -1,29 +1,29 @@
 //! # Shared Reference Pattern with Immutable State
 //!
 //! This example demonstrates implementing the `Widget` trait on a shared reference (`&Widget`)
-//! with immutable state. This is the recommended pattern for most widgets in modern Ratatui
+//! with immutable state. This is the recommended pattern for most widgets in modern Teli
 //! applications, as it allows widgets to be reused without being consumed.
 //!
-//! This example runs with the Ratatui library code in the branch that you are currently
-//! reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+//! This example runs with the Teli library code in the branch that you are currently
+//! reading. See the [`latest`] branch for the code which works with the most recent Teli
 //! release.
 //!
-//! [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+//! [`latest`]: https://github.com/teli/teli/tree/latest
 //!
 //! ## When to Use This Pattern
 //!
 //! - You want to reuse widgets across multiple renders
 //! - Your widget doesn't need to modify its state during rendering
-//! - You want the benefits of Ratatui's widget ecosystem
-//! - You're building modern, efficient Ratatui applications
+//! - You want the benefits of Teli's widget ecosystem
+//! - You're building modern, efficient Teli applications
 //!
 //! ## Trade-offs
 //!
 //! **Pros:**
 //! - Reusable - widget can be rendered multiple times without reconstruction
 //! - Efficient - no cloning or reconstruction needed
-//! - Standard - integrates with Ratatui's widget ecosystem
-//! - Modern - follows current Ratatui best practices
+//! - Standard - integrates with Teli's widget ecosystem
+//! - Modern - follows current Teli best practices
 //!
 //! **Cons:**
 //! - Immutable - cannot modify widget state during rendering
@@ -34,10 +34,10 @@
 //! The widget implements `Widget for &Counter`, allowing it to be rendered by reference
 //! while keeping its internal data immutable during rendering.
 
-use ratatui::buffer::Buffer;
-use ratatui::layout::Rect;
-use ratatui::widgets::Widget;
-use ratatui_state_examples::is_exit_key_pressed;
+use teli::buffer::Buffer;
+use teli::layout::Rect;
+use teli::widgets::Widget;
+use teli_state_examples::is_exit_key_pressed;
 
 /// Demonstrates the shared reference pattern for immutable widget rendering.
 ///
@@ -45,7 +45,7 @@ use ratatui_state_examples::is_exit_key_pressed;
 /// with state updates happening outside the widget's render method.
 fn main() -> color_eyre::Result<()> {
     color_eyre::install()?;
-    ratatui::run(|terminal| {
+    teli::run(|terminal| {
         let mut counter = Counter::new();
         loop {
             terminal.draw(|frame| {

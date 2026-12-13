@@ -1,21 +1,21 @@
-/// A Ratatui example that demonstrates how to create an interactive table with a scrollbar.
+/// A Teli example that demonstrates how to create an interactive table with a scrollbar.
 ///
-/// This example runs with the Ratatui library code in the branch that you are currently
-/// reading. See the [`latest`] branch for the code which works with the most recent Ratatui
+/// This example runs with the Teli library code in the branch that you are currently
+/// reading. See the [`latest`] branch for the code which works with the most recent Teli
 /// release.
 ///
-/// [`latest`]: https://github.com/ratatui/ratatui/tree/latest
+/// [`latest`]: https://github.com/teli/teli/tree/latest
 use color_eyre::Result;
 use crossterm::event::{self, KeyCode, KeyModifiers};
 use itertools::Itertools;
-use ratatui::layout::{Constraint, Layout, Margin, Rect};
-use ratatui::style::{self, Color, Modifier, Style, Stylize};
-use ratatui::text::Text;
-use ratatui::widgets::{
+use teli::layout::{Constraint, Layout, Margin, Rect};
+use teli::style::{self, Color, Modifier, Style, Stylize};
+use teli::text::Text;
+use teli::widgets::{
     Block, BorderType, Cell, HighlightSpacing, Paragraph, Row, Scrollbar, ScrollbarOrientation,
     ScrollbarState, Table, TableState,
 };
-use ratatui::{DefaultTerminal, Frame};
+use teli::{DefaultTerminal, Frame};
 use style::palette::tailwind;
 use unicode_width::UnicodeWidthStr;
 
@@ -34,7 +34,7 @@ const ITEM_HEIGHT: usize = 4;
 
 fn main() -> Result<()> {
     color_eyre::install()?;
-    ratatui::run(|terminal| App::new().run(terminal))
+    teli::run(|terminal| App::new().run(terminal))
 }
 struct TableColors {
     buffer_bg: Color,
@@ -361,7 +361,7 @@ mod tests {
                 name: "thistextis26characterslong".to_string(),
                 address: "this line is 31 characters long\nbottom line is 33 characters long"
                     .to_string(),
-                email: "thisemailis40caharacterslong@ratatui.com".to_string(),
+                email: "thisemailis40caharacterslong@teli.com".to_string(),
             },
         ];
         let (longest_name_len, longest_address_len, longest_email_len) =

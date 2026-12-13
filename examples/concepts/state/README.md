@@ -1,11 +1,11 @@
-# Ratatui State Management Examples
+# Teli State Management Examples
 
 This collection demonstrates various patterns for handling both mutable and immutable state in
-Ratatui applications. Each example solves a counter problem - incrementing a counter value - but
+Teli applications. Each example solves a counter problem - incrementing a counter value - but
 uses different architectural approaches. These patterns represent common solutions to state
 management challenges you'll encounter when building TUI applications.
 
-For more information about widgets in Ratatui, see the [widgets module documentation](https://docs.rs/ratatui/latest/ratatui/widgets/index.html).
+For more information about widgets in Teli, see the [widgets module documentation](https://docs.rs/teli/latest/teli/widgets/index.html).
 
 ## When to Use Each Pattern
 
@@ -38,18 +38,18 @@ the render cycle. They're generally easier to reason about and less prone to bor
 
 **Best for**: Simple applications with pure rendering functions
 **Pros**: Pure functions, easy to test, clear separation of concerns
-**Cons**: Verbose parameter passing, limited integration with Ratatui ecosystem
+**Cons**: Verbose parameter passing, limited integration with Teli ecosystem
 
 Uses standalone functions that take immutable references to state. State updates happen in the
 application loop outside of rendering.
 
 #### [`immutable-shared-ref.rs`] - Shared Reference Pattern (Recommended)
 
-**Best for**: Most modern Ratatui applications
-**Pros**: Reusable widgets, efficient, integrates with Ratatui ecosystem, modern best practice
+**Best for**: Most modern Teli applications
+**Pros**: Reusable widgets, efficient, integrates with Teli ecosystem, modern best practice
 **Cons**: Requires external state management for dynamic behavior
 
-Implements [`Widget`](https://docs.rs/ratatui/latest/ratatui/widgets/trait.Widget.html) for
+Implements [`Widget`](https://docs.rs/teli/latest/teli/widgets/trait.Widget.html) for
 `&T`, allowing widgets to be rendered multiple times by reference without being consumed.
 
 #### [`immutable-consuming.rs`] - Consuming Widget Pattern
@@ -58,7 +58,7 @@ Implements [`Widget`](https://docs.rs/ratatui/latest/ratatui/widgets/trait.Widge
 **Pros**: Simple implementation, widely compatible, familiar pattern
 **Cons**: Widget consumed on each render, requires reconstruction for reuse
 
-Implements [`Widget`](https://docs.rs/ratatui/latest/ratatui/widgets/trait.Widget.html) directly
+Implements [`Widget`](https://docs.rs/teli/latest/teli/widgets/trait.Widget.html) directly
 on the owned type, consuming the widget when rendered.
 
 ### Mutable State Patterns
@@ -81,7 +81,7 @@ level and passed down to render functions.
 **Pros**: Encapsulates state within the widget, familiar OOP-style approach
 **Cons**: Requires `&mut` references, can be challenging with complex borrowing scenarios
 
-Implements [`Widget`](https://docs.rs/ratatui/latest/ratatui/widgets/trait.Widget.html) for
+Implements [`Widget`](https://docs.rs/teli/latest/teli/widgets/trait.Widget.html) for
 `&mut T`, allowing the widget to mutate its own state during rendering.
 
 ### Intermediate Patterns
@@ -89,10 +89,10 @@ Implements [`Widget`](https://docs.rs/ratatui/latest/ratatui/widgets/trait.Widge
 #### [`stateful-widget.rs`] - Stateful Widget Pattern
 
 **Best for**: Clean separation of widget logic from state
-**Pros**: Separates widget logic from state, reusable, idiomatic Ratatui pattern
+**Pros**: Separates widget logic from state, reusable, idiomatic Teli pattern
 **Cons**: State must be managed externally
 
-Uses [`StatefulWidget`](https://docs.rs/ratatui/latest/ratatui/widgets/trait.StatefulWidget.html)
+Uses [`StatefulWidget`](https://docs.rs/teli/latest/teli/widgets/trait.StatefulWidget.html)
 to keep rendering logic separate from state management.
 
 #### [`component-trait.rs`] - Custom Component Trait
@@ -101,7 +101,7 @@ to keep rendering logic separate from state management.
 **Pros**: Flexible, allows custom render signatures, good for widget frameworks
 **Cons**: Non-standard, requires users to learn your custom API
 
-Creates a custom trait similar to [`Widget`](https://docs.rs/ratatui/latest/ratatui/widgets/trait.Widget.html)
+Creates a custom trait similar to [`Widget`](https://docs.rs/teli/latest/teli/widgets/trait.Widget.html)
 but with a `&mut self` render method for direct mutation.
 
 ### Advanced Patterns
@@ -120,7 +120,7 @@ Demonstrates how to nest widgets that both need mutable access to their state.
 **Pros**: Clean separation, composable, scales well with application complexity
 **Cons**: More boilerplate, requires understanding of nested state patterns
 
-Shows how to compose multiple [`StatefulWidget`](https://docs.rs/ratatui/latest/ratatui/widgets/trait.StatefulWidget.html)s
+Shows how to compose multiple [`StatefulWidget`](https://docs.rs/teli/latest/teli/widgets/trait.StatefulWidget.html)s
 in a parent-child hierarchy.
 
 #### [`refcell.rs`] - Interior Mutability Pattern
@@ -145,7 +145,7 @@ Stores mutable references directly in widget structs using explicit lifetimes.
 **For most applications, start with immutable patterns:**
 
 1. **Simple apps**: Use `immutable-function` for basic rendering with external state management
-2. **Modern Ratatui**: Use `immutable-shared-ref` for reusable, efficient widgets (recommended)
+2. **Modern Teli**: Use `immutable-shared-ref` for reusable, efficient widgets (recommended)
 3. **Legacy compatibility**: Use `immutable-consuming` when working with older code patterns
 
 **Use mutable patterns when widgets need to update state during rendering:**
@@ -159,7 +159,7 @@ Stores mutable references directly in widget structs using explicit lifetimes.
 ## Common Pitfalls
 
 - **Borrowing issues**: The borrow checker can be challenging with mutable state.
-  [`StatefulWidget`](https://docs.rs/ratatui/latest/ratatui/widgets/trait.StatefulWidget.html)
+  [`StatefulWidget`](https://docs.rs/teli/latest/teli/widgets/trait.StatefulWidget.html)
   often provides the cleanest solution.
 - **Overengineering**: Don't use complex patterns like `refcell` or `widget-with-mutable-ref`
   unless you actually need them.

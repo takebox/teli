@@ -1,6 +1,6 @@
-//! # [Ratatui] Async example
+//! # [Teli] Async example
 //!
-//! This example demonstrates how to use Ratatui with widgets that fetch data asynchronously. It
+//! This example demonstrates how to use Teli with widgets that fetch data asynchronously. It
 //! uses the `octocrab` crate to fetch a list of pull requests from the GitHub API.
 //!
 //! <https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token>
@@ -24,9 +24,9 @@
 //! See the [examples readme] for more information on finding examples that match the version of the
 //! library you are using.
 //!
-//! [Ratatui]: https://github.com/ratatui/ratatui
-//! [examples]: https://github.com/ratatui/ratatui/blob/main/examples
-//! [examples readme]: https://github.com/ratatui/ratatui/blob/main/examples/README.md
+//! [Teli]: https://github.com/teli/teli
+//! [examples]: https://github.com/teli/teli/blob/main/examples
+//! [examples readme]: https://github.com/teli/teli/blob/main/examples/README.md
 use std::sync::{Arc, RwLock};
 use std::time::Duration;
 
@@ -35,20 +35,20 @@ use crossterm::event::{Event, EventStream, KeyCode};
 use octocrab::Page;
 use octocrab::params::Direction;
 use octocrab::params::pulls::Sort;
-use ratatui::buffer::Buffer;
-use ratatui::layout::{Constraint, Layout, Rect};
-use ratatui::style::{Style, Stylize};
-use ratatui::text::Line;
-use ratatui::widgets::{Block, HighlightSpacing, Row, StatefulWidget, Table, TableState, Widget};
-use ratatui::{DefaultTerminal, Frame};
+use teli::buffer::Buffer;
+use teli::layout::{Constraint, Layout, Rect};
+use teli::style::{Style, Stylize};
+use teli::text::Line;
+use teli::widgets::{Block, HighlightSpacing, Row, StatefulWidget, Table, TableState, Widget};
+use teli::{DefaultTerminal, Frame};
 use tokio_stream::StreamExt;
 
 #[tokio::main]
 async fn main() -> Result<()> {
     color_eyre::install()?;
-    let terminal = ratatui::init();
+    let terminal = teli::init();
     let app_result = App::default().run(terminal).await;
-    ratatui::restore();
+    teli::restore();
     app_result
 }
 
@@ -80,7 +80,7 @@ impl App {
     fn render(&self, frame: &mut Frame) {
         let layout = Layout::vertical([Constraint::Length(1), Constraint::Fill(1)]);
         let [title_area, body_area] = frame.area().layout(&layout);
-        let title = Line::from("Ratatui async example").centered().bold();
+        let title = Line::from("Teli async example").centered().bold();
         frame.render_widget(title, title_area);
         frame.render_widget(&self.pull_requests, body_area);
     }
@@ -146,7 +146,7 @@ impl PullRequestListWidget {
         // messages to refresh on demand, or with an interval timer to refresh every N seconds
         self.set_loading_state(LoadingState::Loading);
         match octocrab::instance()
-            .pulls("ratatui", "ratatui")
+            .pulls("teli", "teli")
             .list()
             .sort(Sort::Updated)
             .direction(Direction::Descending)
