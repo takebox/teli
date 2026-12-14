@@ -4,7 +4,6 @@
 - [Quickstart](#quickstart)
 - [Documentation](#documentation)
 - [Templates](#templates)
-- [Built with Teli](#built-with-teli)
 - [Alternatives](#alternatives)
 - [Contributing](#contributing)
 - [Acknowledgements](#acknowledgements)
@@ -18,12 +17,11 @@
 
 [![Crate Badge]][Crate] [![Repo Badge]][Repo] [![Docs Badge]][Docs] [![License Badge]][License]  \
 [![CI Badge]][CI] [![Deps Badge]][Deps] [![Codecov Badge]][Codecov] [![Sponsors Badge]][Sponsors]  \
-[Teli Website] · [Docs] · [Widget Examples] · [App Examples] · [Changelog]  \
-[Breaking Changes] · [Contributing] · [Report a bug] · [Request a Feature]
+[Repo] · [Docs] · [Breaking Changes] · [Contributing] · [Report a bug] · [Request a Feature]
 
 </div>
 
-[Teli][Teli Website] (_ˌræ.təˈtu.i_) is a Rust crate for cooking up terminal user interfaces
+[Teli][Repo] (_ˌræ.təˈtu.i_) is a Rust crate for cooking up terminal user interfaces
 (TUIs). It provides a simple and flexible way to create text-based user interfaces in the terminal,
 which can be used for command-line applications, dashboards, and other interactive console programs.
 
@@ -69,8 +67,6 @@ fn render(frame: &mut Frame) {
 ## Documentation
 
 - [Docs] - the full API documentation for the library on docs.rs.
-- [Teli Website] - explains the library's concepts and provides step-by-step tutorials.
-- [Teli Forum] - a place to ask questions and discuss the library.
 - [Widget Examples] - a collection of examples that demonstrate how to use the library.
 - [App Examples] - a collection of more complex examples that demonstrate how to build apps.
 - [ARCHITECTURE.md] - explains the crate organization and modular workspace structure.
@@ -86,13 +82,6 @@ If you're looking to get started quickly, you can use one of the available templ
 cargo generate teli/templates
 ```
 
-## Built with Teli
-
-[![Awesome](https://awesome.re/badge-flat2.svg)][awesome-teli]
-
-Check out the [showcase] section of the website, or the [awesome-teli] repository for a curated
-list of awesome apps and libraries built with Teli!
-
 ## Alternatives
 
 - [Cursive](https://crates.io/crates/cursive) - a ncurses-based TUI library.
@@ -100,12 +89,11 @@ list of awesome apps and libraries built with Teli!
 
 ## Contributing
 
-[![Discord Badge]][Discord Server] [![Matrix Badge]][Matrix] [![Forum Badge]][Teli Forum]
+[![Discord Badge]][Discord Server] [![Matrix Badge]][Matrix]
 
 Feel free to join our [Discord server](https://discord.gg/pMCEU9hNEj) for discussions and questions!
 There is also a [Matrix](https://matrix.org/) bridge available at
-[#teli:matrix.org](https://matrix.to/#/#teli:matrix.org). We have also recently launched the
-[Teli Forum].
+[#teli:matrix.org](https://matrix.to/#/#teli:matrix.org).
 
 We rely on GitHub for [bugs][Report a bug] and [feature requests][Request a Feature].
 
@@ -116,10 +104,10 @@ guidelines to ensure compliance.
 If you'd like to show your support, you can add the Teli badge to your project's README:
 
 ```md
-[![Built With Teli](https://img.shields.io/badge/Built_With_Teli-000?logo=teli&logoColor=fff)](https://teli.rs/)
+[![Built With Teli](https://img.shields.io/badge/Built_With_Teli-000?logo=teli&logoColor=fff)](https://github.com/takebox/teli)
 ```
 
-[![Built With Teli](https://img.shields.io/badge/Built_With_Teli-000?logo=teli&logoColor=fff)](https://teli.rs/)
+[![Built With Teli](https://img.shields.io/badge/Built_With_Teli-000?logo=teli&logoColor=fff)](https://github.com/takebox/teli)
 
 ## Acknowledgements
 
@@ -134,44 +122,39 @@ project and organization.
 
 This project is licensed under the [MIT License][License].
 
-[Repo]: https://github.com/teli/teli
-[Teli Website]: https://teli.rs/
-[Teli Forum]: https://forum.teli.rs
+[Repo]: https://github.com/takebox/teli
 [Docs]: https://docs.rs/teli
-[Widget Examples]: https://github.com/teli/teli/tree/main/teli-widgets/examples
-[App Examples]: https://github.com/teli/teli/tree/main/examples
-[ARCHITECTURE.md]: https://github.com/teli/teli/blob/main/ARCHITECTURE.md
-[Changelog]: https://github.com/teli/teli/blob/main/CHANGELOG.md
+[Widget Examples]: https://github.com/takebox/teli/tree/main/teli-widgets/examples
+[App Examples]: https://github.com/takebox/teli/tree/main/examples
+[ARCHITECTURE.md]: https://github.com/takebox/teli/blob/main/ARCHITECTURE.md
+[Changelog]: https://github.com/takebox/teli/blob/main/CHANGELOG.md
 [git-cliff]: https://git-cliff.org
 [Conventional Commits]: https://www.conventionalcommits.org
 [Breaking Changes]: https://github.com/takebox/teli/blob/main/BREAKING-CHANGES.md
 [Report a bug]: https://github.com/takebox/teli/issues/new?labels=bug&projects=&template=bug_report.md
-[Request a Feature]: https://github.com/teli/teli/issues/new?labels=enhancement&projects=&template=feature_request.md
-[Create a Pull Request]: https://github.com/teli/teli/compare
-[Contributing]: https://github.com/teli/teli/blob/main/CONTRIBUTING.md
-[AI Contributions]: https://github.com/teli/teli/blob/main/CONTRIBUTING.md#ai-generated-content
+[Request a Feature]: https://github.com/takebox/teli/issues/new?labels=enhancement&projects=&template=feature_request.md
+[Create a Pull Request]: https://github.com/takebox/teli/compare
+[Contributing]: https://github.com/takebox/teli/blob/main/CONTRIBUTING.md
+[AI Contributions]: https://github.com/takebox/teli/blob/main/CONTRIBUTING.md#ai-generated-content
 [Crate]: https://crates.io/crates/teli
 [tui-rs]: https://crates.io/crates/tui
-[Sponsors]: https://github.com/sponsors/teli
+[Sponsors]: https://github.com/sponsors/takebox
 [Crate Badge]: https://img.shields.io/crates/v/teli?logo=rust&style=flat-square&color=E05D44
-[Repo Badge]: https://img.shields.io/badge/repo-teli/teli-1370D3?style=flat-square&logo=github
+[Repo Badge]: https://img.shields.io/badge/repo-takebox/teli-1370D3?style=flat-square&logo=github
 [License Badge]: https://img.shields.io/crates/l/teli?style=flat-square&color=1370D3
-[CI Badge]: https://img.shields.io/github/actions/workflow/status/teli/teli/ci.yml?style=flat-square&logo=github
-[CI]: https://github.com/teli/teli/actions/workflows/ci.yml
-[Codecov Badge]: https://img.shields.io/codecov/c/github/teli/teli?logo=codecov&style=flat-square&token=BAQ8SOKEST&color=C43AC3
-[Codecov]: https://app.codecov.io/gh/teli/teli
-[Deps Badge]: https://deps.rs/repo/github/teli/teli/status.svg?path=teli&style=flat-square
-[Deps]: https://deps.rs/repo/github/teli/teli?path=teli
+[CI Badge]: https://img.shields.io/github/actions/workflow/status/takebox/teli/ci.yml?style=flat-square&logo=github
+[CI]: https://github.com/takebox/teli/actions/workflows/ci.yml
+[Codecov Badge]: https://img.shields.io/codecov/c/github/takebox/teli?logo=codecov&style=flat-square&token=BAQ8SOKEST&color=C43AC3
+[Codecov]: https://app.codecov.io/gh/takebox/teli
+[Deps Badge]: https://deps.rs/repo/github/takebox/teli/status.svg?path=teli&style=flat-square
+[Deps]: https://deps.rs/repo/github/takebox/teli?path=teli
 [Discord Badge]: https://img.shields.io/discord/1070692720437383208?label=discord&logo=discord&style=flat-square&color=1370D3&logoColor=1370D3
 [Discord Server]: https://discord.gg/pMCEU9hNEj
 [Docs Badge]: https://img.shields.io/badge/docs-teli-1370D3?style=flat-square&logo=rust
 [Matrix Badge]: https://img.shields.io/matrix/teli-general%3Amatrix.org?style=flat-square&logo=matrix&label=Matrix&color=C43AC3
 [Matrix]: https://matrix.to/#/#teli:matrix.org
-[Forum Badge]: https://img.shields.io/discourse/likes?server=https%3A%2F%2Fforum.teli.rs&style=flat-square&logo=discourse&label=forum&color=C43AC3
-[Sponsors Badge]: https://img.shields.io/github/sponsors/teli?logo=github&style=flat-square&color=1370D3
-[templates]: https://github.com/teli/templates/
-[showcase]: https://teli.rs/showcase/
-[awesome-teli]: https://github.com/teli/awesome-teli
+[Sponsors Badge]: https://img.shields.io/github/sponsors/takebox?logo=github&style=flat-square&color=1370D3
+[templates]: https://github.com/takebox/teli/templates
 [Pavel Fomchenkov]: https://github.com/nawok
 [Florian Dehau]: https://github.com/fdehau
 [`cargo-generate`]: https://crates.io/crates/cargo-generate
