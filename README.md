@@ -3,7 +3,6 @@
 
 - [Mulai Cepat](#mulai-cepat)
 - [Dokumentasi](#dokumentasi)
-- [Template](#template)
 - [Alternatif](#alternatif)
 - [Kontribusi](#kontribusi)
 - [Pengakuan](#pengakuan)
@@ -28,15 +27,13 @@ interaktif lainnya.
 
 ## Mulai Cepat
 
-Teli memiliki [template] yang tersedia untuk membantu Anda memulai dengan cepat. Anda dapat
-menggunakan perintah [`cargo-generate`] untuk membuat proyek baru dengan Teli:
+Buat proyek Rust baru dan tambahkan Teli sebagai dependensi:
 
 ```shell
-cargo install --locked cargo-generate
-cargo generate teli/templates
+cargo add teli
 ```
 
-Memilih template Hello World akan menghasilkan aplikasi berikut:
+Buat file `main.rs` dengan konten berikut:
 
 ```rust
 use color_eyre::Result;
@@ -73,15 +70,6 @@ fn render(frame: &mut Frame) {
 - [ARSITEKTUR.md] - menjelaskan organisasi crate dan struktur modular workspace.
 - [Changelog] - dihasilkan oleh [git-cliff] menggunakan [Komitmen Konvensional].
 - [Perubahan yang Merusak] - daftar perubahan yang merusak di perpustakaan.
-
-## Template
-
-Jika Anda ingin memulai dengan cepat, Anda dapat menggunakan salah satu template yang tersedia dari
-repositori [template] menggunakan [`cargo-generate`]:
-
-```shell
-cargo generate teli/templates
-```
 
 ## Alternatif
 
@@ -150,7 +138,5 @@ Proyek ini dilisensikan di bawah [Lisensi MIT][License].
 [Matrix Badge]: https://img.shields.io/matrix/teli-general%3Amatrix.org?style=flat-square&logo=matrix&label=Matrix&color=C43AC3
 [Matrix]: https://matrix.to/#/#teli:matrix.org
 [Sponsors Badge]: https://img.shields.io/github/sponsors/takebox?logo=github&style=flat-square&color=1370D3
-[template]: https://github.com/takebox/teli/templates
 [Pavel Fomchenkov]: https://github.com/nawok
-[`cargo-generate`]: https://crates.io/crates/cargo-generate
 [License]: ./LICENSE
